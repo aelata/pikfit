@@ -2,7 +2,7 @@
 
 # pikfit - wrap pikchr/dpic output in a <figure> tag
 VERSION="\
-pikfit version 2.0.0
+pikfit version 2.1.0
 
 (c) 2026 aelata
 This script is licensed under the MIT No Attribution (MIT-0) License.
@@ -162,6 +162,7 @@ Options:
     -M MARGIN     Add a margin (pikchr only) ["$arg_margin"]
   --dpic          Use dpic as a pic engine (This resets --cmd)
     --enclose     Add ".PS" and ".PE" before and after code (dpic only)
+  --d2            Use d2 (This resets --cmd)
   --gnuplot       Use gnuplot (This resets --cmd)
     --term-opts OPTS
                   Set terminal options for SVG output of gnuplot
@@ -208,6 +209,7 @@ _parse_args() { # $@: args
         --dpic) CMD=dpic arg_cmd=$CMD ;;
           --enclose) flg_enclose=true ;;
           --no-enclose) flg_enclose=false ;;
+        --d2) CMD=d2 arg_cmd=$CMD ;;
         --gnuplot) CMD=gnuplot arg_cmd=$CMD ;;
           --term-opts=*) arg_term_opts=${1#*=} ;;
         *) opts+=("$1")
@@ -268,8 +270,9 @@ parse_args() { # parse script arguments ($@)
     _h1() { local s; s=$(head1 "$@"); echo "  $1: ${s:-command not found}"; }
     _h1 pikchr --version
     _h1 dpic -h
-    _h1 gnuplot --version
     _h1 m4 --version
+    _h1 d2 --version
+    _h1 gnuplot --version
     exit 0
   }
 
@@ -282,6 +285,7 @@ parse_args() { # parse script arguments ($@)
     pikchr*) EXT=pikchr ;;
     dpic*) EXT=pic ;;
     gnuplot*) EXT=gp ;;
+    d2) EXT=d2 ;;
     *) quit "$SCRIPT0: unsupported command: $CMD"
   esac
   command -v "$CMD" &>/dev/null || quit "$SCRIPT: \"$CMD\" not found"
@@ -345,6 +349,18 @@ parse_args() { # parse script arguments ($@)
 put_svg() { # $1: filename, $2: additional style
   local b s t flg_svg=false
   a=() && array_append_file a "$1"
+  # insert a line break before <svg> (for d2)
+  b=()
+  for s in "${a[@]}"; do
+    if [[ $s =~ \<svg ]]; then
+      t=${s:1}
+      t=${s:0:1}${t//><svg/>$'\n'<svg} # t=${s:0:1}${t//</$'\n'<}
+      while IFS= read -r s; do b+=("$s"); done <<< "$t"
+    else
+      b+=("$s")
+    fi
+  done
+  a=("${b[@]}")
   # make <svg> in one line
   b=()
   for s in "${a[@]}"; do
@@ -470,11 +486,12 @@ put_err_txt() { # $1: filename
 }
 
 _pikfit() {
-  local prefix # output file prefix
+  local prefix args # output file prefix
   a=() && array_append_file a "$arg_file"
   case $EXT in
     pikchr) [[ $arg_margin != 0 ]] && a+=("margin = $arg_margin;") ;;
     pic) [[ $flg_enclose != false ]] && a=(".PS" "${a[@]}" ".PE") ;;
+    d2) ;;
     gp) a=("set term svg $arg_term_opts" "${a[@]}") ;;
     *) quit "$SCRIPT: Internal error: unknown extension: $EXT"
   esac
@@ -501,13 +518,13 @@ _pikfit() {
   fi
 
   case $EXT in
-    pikchr) opts+=("--svg-only") ;;
-    pic) opts+=("-v") ;;
-    gp) ;;
+    pikchr) args=("${opts[@]}" "--svg-only" "$arg_file_") ;;
+    pic) args=("${opts[@]}" "-v" "$arg_file_") ;;
+    d2) args=("${opts[@]}" "--stdout-format" "svg" "$arg_file_" "-") ;;
+    gp) args=("${opts[@]}" "$arg_file_") ;;
     *) quit "$SCRIPT: Internal error: unknown extension: $EXT"
   esac
-  "$CMD" "${opts[@]}" "$arg_file_" \
-    </dev/null 1>"$prefix.cout" 2>"$prefix.cerr"
+  "$CMD" "${args[@]}" </dev/null 1>"$prefix.cout" 2>"$prefix.cerr"
   result=$?
 
   [[ $flg_dothide != false ]] &&

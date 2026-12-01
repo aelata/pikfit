@@ -120,6 +120,110 @@ define(`Hello', ``Hi'')
 line; box "Hello!"; arrow;
 ```
 
+## D2
+
+### Using d2 with MPE diagram
+````markdown
+```d2 sketch
+classes: {
+  invisible: {
+    style.opacity: 0
+    label: ""
+  }
+}
+
+direction: right
+L.class: invisible
+hello: "Hello!"
+R.class: invisible
+L -- hello -> R
+```
+````
+
+```d2 sketch
+classes: {
+  invisible: {
+    style.opacity: 0
+    label: ""
+  }
+}
+
+direction: right
+L.class: invisible
+hello: "Hello!"
+R.class: invisible
+L -- hello -> R
+```
+
+### Using d2 directly
+Output to stderr is also displayed.
+
+````markdown
+```env {cmd=d2 args=["--scale" "0.75" "--pad" "0" "--sketch" "$input_file" "-"] output=html}
+classes: {
+  invisible: {
+    style.opacity: 0
+    label: ""
+  }
+}
+
+direction: right
+L.class: invisible
+hello: "Hello!"
+R.class: invisible
+L -- hello -> R
+```
+````
+
+```env {cmd=d2 args=["--scale" "0.75" "--pad" "0" "--sketch" "$input_file" "-"] output=html hide}
+classes: {
+  invisible: {
+    style.opacity: 0
+    label: ""
+  }
+}
+
+direction: right
+L.class: invisible
+hello: "Hello!"
+R.class: invisible
+L -- hello -> R
+```
+
+### Using d2 through pikfit
+````markdown
+```env {cmd=pikfit args=[--d2 -W 75% --pad 0 --sketch] output=html}
+classes: {
+  invisible: {
+    style.opacity: 0
+    label: ""
+  }
+}
+
+direction: right
+L.class: invisible
+hello: "Hello!"
+R.class: invisible
+L -- hello -> R
+```
+````
+
+```env {cmd=pikfit args=[--d2 -W 75% --pad 0 --sketch] output=html hide}
+classes: {
+  invisible: {
+    style.opacity: 0
+    label: ""
+  }
+}
+
+direction: right
+L.class: invisible
+hello: "Hello!"
+R.class: invisible
+L -- hello -> R
+```
+
+
 ## gnuplot
 
 ### Using gnuplot directly

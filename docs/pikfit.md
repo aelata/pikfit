@@ -2,7 +2,7 @@
 
 <style>code { white-space: pre-wrap !important; } </style>
 
-With `pikfit`, you can easily embed figures written in the pic language into a Markdown document. You can use [pikchr](https://pikchr.org) or [dpic](https://www.ece.uwaterloo.ca/~aplevich/dpic) as a pic engine and optionally [m4](https://www.gnu.org/software/m4) as a macro processor. Embedding the figures uses the [code chunk](https://shd101wyy.github.io/markdown-preview-enhanced/#/code-chunk) feature of [Markdown Preview Enhanced (MPE)](https://shd101wyy.github.io/markdown-preview-enhanced), an extension for [Visual Studio Code (VS Code)](https://code.visualstudio.com). `pikfit` is a bash script that wraps `pikchr` or `dpic` output in a `<figure>` tag. You can also use [gnuplot](http://www.gnuplot.info) as a wrapped command.
+With `pikfit`, you can easily embed figures written in the pic language into a Markdown document. You can use [pikchr](https://pikchr.org) or [dpic](https://www.ece.uwaterloo.ca/~aplevich/dpic) as a pic engine and optionally [m4](https://www.gnu.org/software/m4) as a macro processor. Embedding the figures uses the [code chunk](https://shd101wyy.github.io/markdown-preview-enhanced/#/code-chunk) feature of [Markdown Preview Enhanced (MPE)](https://shd101wyy.github.io/markdown-preview-enhanced), an extension for [Visual Studio Code (VS Code)](https://code.visualstudio.com). `pikfit` is a bash script that wraps `pikchr` or `dpic` output in a `<figure>` tag. You can also use [d2](https://d2lang.com) or [gnuplot](http://www.gnuplot.info) as wrapped commands.
 
 ```tcl {cmd=env args=[pikfit -H 8lh --caption "Flow diagram of pikfit" --dothide] output=html .hide}
 arrow " md" ljust down 1.5cm; A: box "MPE" "(VS Code)";
@@ -10,6 +10,7 @@ move right from A.e; B: box "pikfit" "(bash)" fill lightyellow;
 move right from B.e; C: box "pikchr" "dpic";
 move up 0.75cm from B.n; D: box height 0.6cm "m4"
 arrow from A.s down " html" ljust;
+text "pic engine" italic below at C.s 
 #
 arrow right from 1/2 <A.e, A.ne> "pic" "m4";
 arrow right from 1/2 <B.e, B.ne> "pic" above;
@@ -122,6 +123,22 @@ line to V.s; corner;
 move left 0.3 from V.w # manually expand bbox to the left for text V_0
 ```
 
+### D2
+You can use `d2` as a wrapped command with `--d2`.
+````markdown
+```env {cmd=pikfit args=[--d2 -H 8lh --pad 0 --sketch] output=html hide}
+shape: sequence_diagram
+A -> B: Hello!
+B -> A: Hi!
+```
+````
+
+```env {cmd=pikfit args=[--d2 -H 8lh --pad 0 --sketch] output=html hide}
+shape: sequence_diagram
+A -> B: Hello!
+B -> A: Hi!
+```
+
 ### gnuplot
 
 You can use `gnuplot` as a wrapped command with `--gnuplot`. Specifying `--term-opts`*`OPTS`* sets the terminal options of `gnuplot`.
@@ -208,6 +225,9 @@ You can include and execute a file written in the pic language with `@import` of
 
 `--enclose`
 : Add `.PS` and `.PE` before and after the code of `dpic`.
+
+`--d2`
+: Use `d2` in place of a pic engine. This option resets the previous setting by `--cmd`.
 
 `--gnuplot`
 : Use `gnuplot` in place of a pic engine. This option resets the previous setting by `--cmd`.
