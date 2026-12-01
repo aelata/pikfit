@@ -1,0 +1,944 @@
+<!DOCTYPE html><html><head>
+      <title>example</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#000;background:0 0;text-shadow:0 1px #fff;font-family:Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}code[class*=language-] ::-moz-selection,code[class*=language-]::-moz-selection,pre[class*=language-] ::-moz-selection,pre[class*=language-]::-moz-selection{text-shadow:none;background:#b3d4fc}code[class*=language-] ::selection,code[class*=language-]::selection,pre[class*=language-] ::selection,pre[class*=language-]::selection{text-shadow:none;background:#b3d4fc}@media print{code[class*=language-],pre[class*=language-]{text-shadow:none}}pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto}:not(pre)>code[class*=language-],pre[class*=language-]{background:#f5f2f0}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal}.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#708090}.token.punctuation{color:#999}.namespace{opacity:.7}.token.boolean,.token.constant,.token.deleted,.token.number,.token.property,.token.symbol,.token.tag{color:#905}.token.attr-name,.token.builtin,.token.char,.token.inserted,.token.selector,.token.string{color:#690}.language-css .token.string,.style .token.string,.token.entity,.token.operator,.token.url{color:#a67f59;background:hsla(0,0%,100%,.5)}.token.atrule,.token.attr-value,.token.keyword{color:#07a}.token.function{color:#dd4a68}.token.important,.token.regex,.token.variable{color:#e90}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}.token.entity{cursor:help}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+.markdown-preview h1 {
+  font-size: 1.75em;
+  font-weight: 600;
+  padding-bottom: 0.25em;
+}
+.markdown-preview h2 {
+  font-size: 1.5em;
+  font-weight: 500;
+}
+.markdown-preview h3 {
+  font-size: 1.25em;
+  font-weight: 500;
+}
+.markdown-preview h4 {
+  font-size: 1.1em;
+  font-weight: 500;
+}
+.markdown-preview h5 {
+  font-size: 1em;
+  font-weight: 500;
+}
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3 {
+  break-after: avoid-page;
+}
+.markdown-preview {
+  counter-reset: h1 h2 h3 h4 h5 h6;
+  /*
+  h1:not(.unnumbered):before {
+    counter-increment: h1;
+    content: counter(h1, hsty) " ";
+  }
+  */
+  /*
+  h6:not(.unnumbered):before {
+    counter-increment: h6;
+    content: counter(h1, hsty) counter(h2, hsty) counter(h3, hsty) counter(h4, hsty) counter(h5, hsty) counter(h6, hsty) " ";
+  }
+  */
+}
+@counter-style fsty {
+  system: cyclic;
+  symbols: "";
+}
+@counter-style hsty {
+  system: fixed;
+  symbols: "1." "2." "3." "4." "5." "6." "7." "8." "9." "10." "11." "12." "13." "14." "15." "16." "17." "18." "19." "20." "21." "22." "23." "24." "25." "26." "27." "28." "29." "30." "31." "32." "33." "34." "35." "36." "37." "38." "39." "40." "41." "42." "43." "44." "45." "46." "47." "48." "49." "50." "51." "52." "53." "54." "55." "56." "57." "58." "59." "60." "61." "62." "63." "64." "65." "66." "67." "68." "69." "70." "71." "72." "73." "74." "75." "76." "77." "78." "79." "80." "81." "82." "83." "84." "85." "86." "87." "88." "89." "90." "91." "92." "93." "94." "95." "96." "97." "98." "99." "**.";
+  range: 1 100;
+  fallback: fsty;
+  /* suffix seems not working */
+}
+.markdown-preview h1:not(.unnumbered) {
+  counter-set: h2 h3 h4 h5 h6;
+}
+.markdown-preview h2:not(.unnumbered) {
+  counter-set: h3 h4 h5 h6;
+}
+.markdown-preview h3:not(.unnumbered) {
+  counter-set: h4 h5 h6;
+}
+.markdown-preview h4:not(.unnumbered) {
+  counter-set: h5 h6;
+}
+.markdown-preview h5:not(.unnumbered) {
+  counter-set: h6;
+}
+.markdown-preview h2:not(.unnumbered):before {
+  counter-increment: h2;
+  content: counter(h1, hsty) counter(h2, hsty) " ";
+}
+.markdown-preview h3:not(.unnumbered):before {
+  counter-increment: h3;
+  content: counter(h1, hsty) counter(h2, hsty) counter(h3, hsty) " ";
+}
+.markdown-preview h4:not(.unnumbered):before {
+  counter-increment: h4;
+  content: counter(h1, hsty) counter(h2, hsty) counter(h3, hsty) counter(h4, hsty) " ";
+}
+.markdown-preview h5:not(.unnumbered):before {
+  counter-increment: h5;
+  content: counter(h1, hsty) counter(h2, hsty) counter(h3, hsty) counter(h4, hsty) counter(h5, hsty) " ";
+}
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="examples-without-and-with-pikfit">Examples without and with pikfit </h1>
+<style>code { white-space: pre-wrap !important; } </style>
+<h2 id="pikchr">pikchr </h2>
+<h3 id="using-pikchr-directly">Using pikchr directly </h3>
+<p>Original size (Left aligned)</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=pikchr args=[--svg-only] output=html}</span>
+<span class="token code-block language-tcl">scale = 1.2 <span class="token comment"># scale = 1 seems to be dynamic size</span>
+line; box <span class="token string">"Hello!"</span>; arrow;</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-0" data-cmd="pikchr"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" class="pikchr" width="312" height="91" viewBox="0 0 260.64 76.32" data-pikchr-date="20260102012653">
+<path d="M2.16,38.16L74.16,38.16" style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);"></path>
+<path d="M74.16,74.16L182.16,74.16L182.16,2.16L74.16,2.16Z" style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);"></path>
+<text x="128.16" y="38.16" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Hello!</text>
+<polygon points="254.16,38.16 242.64,42.48 242.64,33.84" style="fill:rgb(0,0,0)"></polygon>
+<path d="M182.16,38.16L248.4,38.16" style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);"></path>
+</svg>
+
+</div></div><p>Dynamic size (Full width)</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=pikchr args=[--svg-only] output=html}</span>
+<span class="token code-block language-tcl">line; box <span class="token string">"Hello!"</span>; arrow;</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-1" data-cmd="pikchr"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" class="pikchr" viewBox="0 0 260.64 76.32" data-pikchr-date="20260102012653">
+<path d="M2.16,38.16L74.16,38.16" style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);"></path>
+<path d="M74.16,74.16L182.16,74.16L182.16,2.16L74.16,2.16Z" style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);"></path>
+<text x="128.16" y="38.16" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Hello!</text>
+<polygon points="254.16,38.16 242.64,42.48 242.64,33.84" style="fill:rgb(0,0,0)"></polygon>
+<path d="M182.16,38.16L248.4,38.16" style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);"></path>
+</svg>
+
+</div></div><h3 id="using-pikchr-through-pikfit">Using pikchr through pikfit </h3>
+<p>Dynamic size (Specified height, Specified alignment)</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=env args=[pikfit -H 3lh -A C] output=html}</span>
+<span class="token code-block language-tcl">line; box <span class="token string">"Hello!"</span>; arrow;</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-2" data-cmd="env"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><figure class="pikfit" style="break-inside:avoid;display:flex;flex-direction:column;margin:auto;">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;height:3lh;margin:auto;" class="pikchr" viewBox="0 0 260.64 76.32" data-pikchr-date="20260102012653">
+<path d="M2.16,38.16L74.16,38.16" style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);"></path>
+<path d="M74.16,74.16L182.16,74.16L182.16,2.16L74.16,2.16Z" style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);"></path>
+<text x="128.16" y="38.16" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Hello!</text>
+<polygon points="254.16,38.16 242.64,42.48 242.64,33.84" style="fill:rgb(0,0,0)"></polygon>
+<path d="M182.16,38.16L248.4,38.16" style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);"></path>
+</svg>
+
+</figure>
+</div></div><h2 id="dpic">dpic </h2>
+<h3 id="using-dpic-directly">Using dpic directly </h3>
+<p>Original size (Left aligned)</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=dpic args=[-v] output=html}</span>
+<span class="token code-block language-tcl">.PS
+line; box <span class="token string">"Hello!"</span>; arrow;
+.PE</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-3" data-cmd="dpic"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><!--?xml version="1.0" encoding="UTF-8" standalone="no"?-->
+
+<!-- Creator: dpic version 2025.08.01 option -v for SVG 1.1 -->
+<!-- width="172" height="52" -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision;
+ image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" width="171.2px" height="51.2px" viewBox="0 0 171.2 51.2" font-size="11pt" text-anchor="middle" stroke="black" stroke-miterlimit="10" stroke-width="1.066667" fill="none">
+<g>
+<line x1="1.066667" y1="24.533333" x2="49.066667" y2="24.533333"></line>
+<rect x="49.066667" y="0.533333" width="72" height="48"></rect>
+<text font-size="11pt" stroke-width="0.2pt" fill="black" x="85.066667" y="29.373333">Hello!</text>
+<polygon stroke-width="0" fill="black" points="159.466667,22.133333 169.066667,24.533333
+159.466667,26.933333"></polygon>
+<line x1="121.066667" y1="24.533333" x2="166.867677" y2="24.533333"></line>
+</g></svg>
+</div></div><pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=dpic args=[-v] output=html}</span>
+<span class="token code-block language-tcl">.PS 8<span class="token operator">/</span>2.54 <span class="token comment"># 8cm</span>
+line; box <span class="token string">"Hello!"</span>; arrow;
+.PE</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-4" data-cmd="dpic"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><!--?xml version="1.0" encoding="UTF-8" standalone="no"?-->
+
+<!-- Creator: dpic version 2025.08.01 option -v for SVG 1.1 -->
+<!-- width="307" height="93" -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision;
+ image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" width="306.177501px" height="91.567103px" viewBox="0 0 306.177501 91.567103" font-size="11pt" text-anchor="middle" stroke="black" stroke-miterlimit="10" stroke-width="1.066667" fill="none">
+<g>
+<line x1="1.907648" y1="43.875904" x2="87.751807" y2="43.875904"></line>
+<rect x="87.751807" y="0.953824" width="128.766239" height="85.844159"></rect>
+<text font-size="11pt" stroke-width="0.2pt" fill="black" x="152.134926" y="52.531856">Hello!</text>
+<polygon stroke-width="0" fill="black" points="285.193373,39.583696 302.362205,43.875904
+285.193373,48.168111"></polygon>
+<line x1="216.518046" y1="43.875904" x2="298.429488" y2="43.875904"></line>
+</g></svg>
+</div></div><h3 id="using-dpic-through-pikfit">Using dpic through pikfit </h3>
+<p>Original size (Specified alignment)</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=env args=[pikfit --dpic --enclose -A C] output=html}</span>
+<span class="token code-block language-tcl">line; box <span class="token string">"Hello!"</span>; arrow;</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-5" data-cmd="env"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><figure class="pikfit" style="break-inside:avoid;display:flex;flex-direction:column;margin:auto;">
+<!--?xml version="1.0" encoding="UTF-8" standalone="no"?-->
+
+<!-- Creator: dpic version 2025.08.01 option -v for SVG 1.1 -->
+<!-- width="172" height="52" -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision;  image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd;margin:auto;" width="171.2px" height="51.2px" viewBox="0 0 171.2 51.2" font-size="11pt" text-anchor="middle" stroke="black" stroke-miterlimit="10" stroke-width="1.066667" fill="none">
+<g>
+<line x1="1.066667" y1="24.533333" x2="49.066667" y2="24.533333"></line>
+<rect x="49.066667" y="0.533333" width="72" height="48"></rect>
+<text font-size="11pt" stroke-width="0.2pt" fill="black" x="85.066667" y="29.373333">Hello!</text>
+<polygon stroke-width="0" fill="black" points="159.466667,22.133333 169.066667,24.533333
+159.466667,26.933333"></polygon>
+<line x1="121.066667" y1="24.533333" x2="166.867677" y2="24.533333"></line>
+</g></svg>
+</figure>
+</div></div><p>Dynamic size (Specified width, Specified alignment)</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=env args=[pikfit --dpic --enclose -W 8cm -A C] output=html}</span>
+<span class="token code-block language-tcl">line; box <span class="token string">"Hello!"</span>; arrow;</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-6" data-cmd="env"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><figure class="pikfit" style="break-inside:avoid;display:flex;flex-direction:column;margin:auto;">
+<!--?xml version="1.0" encoding="UTF-8" standalone="no"?-->
+
+<!-- Creator: dpic version 2025.08.01 option -v for SVG 1.1 -->
+<!-- width="172" height="52" -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision;  image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd;width:8cm;margin:auto;" viewBox="0 0 171.2 51.2" font-size="11pt" text-anchor="middle" stroke="black" stroke-miterlimit="10" stroke-width="1.066667" fill="none">
+<g>
+<line x1="1.066667" y1="24.533333" x2="49.066667" y2="24.533333"></line>
+<rect x="49.066667" y="0.533333" width="72" height="48"></rect>
+<text font-size="11pt" stroke-width="0.2pt" fill="black" x="85.066667" y="29.373333">Hello!</text>
+<polygon stroke-width="0" fill="black" points="159.466667,22.133333 169.066667,24.533333
+159.466667,26.933333"></polygon>
+<line x1="121.066667" y1="24.533333" x2="166.867677" y2="24.533333"></line>
+</g></svg>
+</figure>
+</div></div><p>m4 preprocessing</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=env args=[pikfit --dpic --m4 --enclose -W 8cm -A C] output=html}</span>
+<span class="token code-block language-tcl">define<span class="token punctuation">(</span>`Hello', ``Hi''<span class="token punctuation">)</span>
+line; box <span class="token string">"Hello!"</span>; arrow;</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-7" data-cmd="env"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><figure class="pikfit" style="break-inside:avoid;display:flex;flex-direction:column;margin:auto;">
+<!--?xml version="1.0" encoding="UTF-8" standalone="no"?-->
+
+<!-- Creator: dpic version 2025.08.01 option -v for SVG 1.1 -->
+<!-- width="172" height="52" -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision;  image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd;width:8cm;margin:auto;" viewBox="0 0 171.2 51.2" font-size="11pt" text-anchor="middle" stroke="black" stroke-miterlimit="10" stroke-width="1.066667" fill="none">
+<g>
+<line x1="1.066667" y1="24.533333" x2="49.066667" y2="24.533333"></line>
+<rect x="49.066667" y="0.533333" width="72" height="48"></rect>
+<text font-size="11pt" stroke-width="0.2pt" fill="black" x="85.066667" y="29.373333">Hi!</text>
+<polygon stroke-width="0" fill="black" points="159.466667,22.133333 169.066667,24.533333
+159.466667,26.933333"></polygon>
+<line x1="121.066667" y1="24.533333" x2="166.867677" y2="24.533333"></line>
+</g></svg>
+</figure>
+</div></div><h2 id="d2">D2 </h2>
+<h3 id="using-d2-with-mpe-diagram">Using d2 with MPE diagram </h3>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">d2 sketch</span>
+<span class="token code-block language-d2">classes: {
+  invisible: {
+    style.opacity: 0
+    label: ""
+  }
+}
+
+direction: right
+L.class: invisible
+hello: "Hello!"
+R.class: invisible
+L -- hello -&gt; R</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="d2-diagram"><!--?xml version="1.0" encoding="utf-8"?--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.10.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 694 302"><svg class="d2-1115259441 d2-svg" width="694" height="302" viewBox="-101 -101 694 302"><rect x="-101" y="-101" width="694" height="302" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0"></rect><style type="text/css">
+.d2-1115259441 .text-bold {
+	font-family: "d2-1115259441-font-bold";
+}
+@font-face {
+	font-family: d2-1115259441-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}</style><style type="text/css">.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-1115259441 .fill-N1{fill:#0A0F25;}
+		.d2-1115259441 .fill-N7{fill:#FFFFFF;}
+		.d2-1115259441 .fill-B1{fill:#0D32B2;}
+		.d2-1115259441 .fill-B6{fill:#F7F8FE;}
+		.d2-1115259441 .stroke-B1{stroke:#0D32B2;}
+		.d2-1115259441 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.sketch-overlay-B6{fill:url(#streaks-bright-d2-1115259441);mix-blend-mode:darken}</style><defs><pattern id="streaks-bright-d2-1115259441" patternUnits="userSpaceOnUse" width="100" height="100"><path d="M58.1193 0H58.1703L55.4939 2.67644L58.1193 0ZM45.7725 0H45.811L41.2851 4.61498L42.7191 3.29325L37.0824 8.92997L35.0554 10.9569L32.0719 13.9404L29.6229 16.5017L27.1738 19.0631L25.8089 20.2034L23.2195 22.6244L18.181 27.6068L23.8178 21.97L27.0615 18.9508L33.8666 11.9773L33.1562 12.5194L37.0262 8.87383L40.784 5.11602L38.0299 7.64561L45.7725 0ZM23.1079 0H23.108L21.5814 1.66688L20.3126 2.79534L23.1079 0ZM7.53869 0H7.54254L7.50005 0.035944L7.53869 0ZM2.49995 0H2.52362L0.900245 1.59971L2.49995 0ZM0 3.64398V3.60744L0.278386 3.36559L0 3.64398ZM0 18.6564V18.5398L0.67985 17.8416L3.4459 15.0755L1.15701 17.1333L2.78713 15.6022L6.01437 12.507L8.5168 9.87253L5.15803 13.2313L11.0357 7.25453L10.4926 7.89678L13.6868 4.7686L8.54982 9.90555L7.05177 11.5687L4.68087 13.9396L0.729379 17.8911L3.01827 15.8333L0 18.6564ZM0 69.2431V69.178L1.64651 67.4763L1.46347 67.7796L5.84063 63.4025L4.42167 64.9016L0 69.4007V69.3408L0.247596 68.9955L0 69.2431ZM2.51594 100H2.49238L5.19989 97.2925L7.70071 95.0162L12.8713 89.6772L12.3094 90.0707L15.288 87.3167L18.1542 84.4504L16.0269 86.3532L22.8752 79.6172L18.5364 84.0683L19.6435 83.0734L15.3441 87.3728L13.798 88.9189L11.5224 91.1945L9.66768 93.1615L7.81297 95.1285L6.74529 95.9716L4.75024 97.7983L2.51594 100ZM7.54255 100H7.5387L9.81396 97.884L8.46606 99.2189L7.54255 100ZM45.8189 100H45.7807L46.9912 98.8047L45.8189 100ZM58.1784 100H58.1272L62.2952 95.7511L66.1408 91.9055L63.0037 94.8115L65.2507 92.6635L69.7117 88.3346L73.2165 84.6977L68.5469 89.3673L76.7379 81.0773L75.9634 81.9509L80.3913 77.5889L73.2496 84.7307L71.1346 87.0107L67.8384 90.3069L62.3447 95.8006L65.4818 92.8947L61.2625 96.9159L58.1784 100ZM75.4277 100H75.229L82.1834 92.9039L81.3403 93.5787L86.0063 89.1371L90.5601 84.5833L87.2464 87.6725L98.0937 76.9375L91.1673 83.9761L92.8932 82.3625L86.0625 89.1933L83.6062 91.6496L79.9907 95.265L77.011 98.357L75.4277 100ZM100 18.5398V18.6563L99.9556 18.6979L95.8065 22.847L100 18.5398ZM100 3.60743V3.64398L99.6791 3.9649L99.2094 4.29428L100 3.60743ZM75.4201 0L74.0312 1.4412L72.401 2.84687L69.281 5.79854L63.1812 11.8422L70.0119 5.01151L73.919 1.32893L75.2214 0H75.4201ZM100 69.1858V69.2509L98.059 71.1919L100 69.1858ZM100 69.3486V69.4085L99.8414 69.5698L100 69.3486ZM41.9398 28.8254L53.6223 16.993L52.5215 18.2437L54.7428 16.0575L54.6875 16.0759L54.8008 16.0004L58.842 12.0231L54.9925 15.8726L55.1085 15.7953L54.898 16.0058L54.84 16.0251L48.6523 22.2128L45.6419 25.473L40.9389 30.1759L33.1007 38.0142L37.5866 33.878L31.558 39.6068L23.3278 47.837L33.0257 37.9393L38.5125 32.4525L34.0266 36.5887L37.2369 33.5283L43.6074 27.3576L48.6023 22.1628L41.9398 28.8254ZM41.0977 17.0531L39.718 18.2925L40.312 17.8388L41.0977 17.0531ZM36.875 20.3106L48.1601 7.88137L42.3438 13.7478L36.875 20.3106ZM35.7125 25.8109L34.3328 27.0503L34.9268 26.5966L35.7125 25.8109ZM17.7022 39.7534L19.0819 38.514L18.8092 38.7867L36.7575 21.8045L23.1569 35.3051L13.5771 43.7372L18.1448 39.4154L17.7022 39.7534ZM3.48102 28.9281L1.53562 30.8735L1.22228 31.0465L0.0765686 32.3326L1.60579 30.9437L2.57849 29.971L3.48102 28.9281ZM0.953463 26.2027L19.5702 7.58594L9.31575 18.6078L0.953463 26.2027ZM23.7175 12.11L17.9339 18.0875L21.4622 14.5592L20.8074 15.4725L28.1915 7.95918L30.4791 5.54232L23.4224 12.599L23.7175 12.11ZM43.4641 43.1538L40.7872 46.1552L42.4907 44.4517L42.3285 45.0465L45.8166 41.3421L46.8441 40.0983L43.4371 43.5053L43.4641 43.1538ZM1.32715 48.3271L8.0918 41.5625L4.3657 45.5674L1.32715 48.3271ZM11.1479 31.2556L11.5689 30.975L11.3584 31.1855L11.1479 31.2556ZM11.9898 27.4667L12.2003 27.2562L11.7793 27.5369L11.9898 27.4667ZM11.3585 34.5531L11.148 34.7636L10.9375 34.8338L11.3585 34.5531ZM72.929 28.5457L82.2965 19.0792L81.4043 20.0705L86.4597 15.0811L78.2983 23.2425L75.8697 25.8362L72.1029 29.603L65.8249 35.881L69.3934 32.5437L64.5858 37.1531L57.994 43.745L65.7754 35.8314L70.17 31.4369L66.6015 34.7742L69.1623 32.3125L74.2507 27.3562L78.2653 23.2095L72.929 28.5457ZM82.6674 1.83549L84.3245 0.31872L83.3724 1.27088L82.6674 1.83549ZM64.5872 16.1312L62.9301 17.648L63.6351 17.0834L64.5872 16.1312ZM70.868 9.85044L80.0048 1.1214L74.6221 6.47142L70.868 9.85044ZM90.2409 41.9448L70.7578 61.4279L79.5093 53.4795L90.2409 41.9448ZM91.8088 42.5434L95.3963 38.8357L95.2132 39.139L99.5904 34.7618L98.1714 36.261L93.5912 40.9214L93.9973 40.3549L91.8088 42.5434ZM94.331 12.8233L89.9853 17.1691L89.2853 17.5555L86.7259 20.4284L90.142 17.3258L92.3149 15.1529L94.331 12.8233ZM44.7972 62.3259L76.9824 30.1406L59.2542 49.1955L44.7972 62.3259ZM77.1482 40.321L70.1709 47.5323L70 47.6463L70.0895 47.6164L68.1916 49.5779L70.185 47.5846L70.2105 47.5761L70.421 47.3656L70.37 47.3996L73.6557 44.1139L72.6416 45.5283L84.0768 33.893L87.6194 30.1502L76.6913 41.0783L77.1482 40.321ZM50.5355 34.3137L72.6617 12.1875L60.4955 25.3084L50.5355 34.3137ZM70.2104 44.0681L70.6314 43.7875L70.4209 43.998L70.2104 44.0681ZM71.263 40.0687L70.842 40.3494L71.0525 40.2792L71.263 40.0687ZM55.1084 12.4355L55.3189 12.225L54.8979 12.5056L55.1084 12.4355ZM48.8718 15.5785L60.2075 4.70496L49.4056 15.4006L48.8718 15.5785ZM23.7636 57.4491L29.9099 51.5854L26.1656 55.6123L27.2361 54.8244L23.435 58.6255L22.0681 59.9924L20.0562 62.0042L18.5082 63.8349L16.9601 65.6656L15.8328 66.2277L13.9315 67.7051L10.4821 71.0132L14.2832 67.2121L16.6775 65.383L21.1113 60.5253L20.477 60.7357L23.2937 58.4842L25.8277 55.9502L23.7636 57.4491ZM48.3825 74.1824L44.8832 77.8523L46.9145 75.8211L45.4748 77.4881L43.4493 79.2862L42.4082 80.1568L43.9215 79.0414L42.2487 80.7143L39.3752 83.8151L41.8844 81.3059L43.8473 79.6842L42.334 80.7995L44.7237 78.4098L46.1576 76.976L46.9713 75.8779L50.078 72.7713L48.1093 74.6262L48.3825 74.1824ZM29.2877 62.9906L29.0772 63.2011L28.8667 63.2713L29.2877 62.9906ZM29.7088 59.4823L29.9193 59.2719L29.4983 59.5525L29.7088 59.4823ZM29.0772 66.5687L28.8667 66.7792L28.6562 66.8494L29.0772 66.5687ZM22.9729 68.748L23.1834 68.5375L22.7624 68.8181L22.9729 68.748ZM3.8147e-05 91.7593L13.2499 79.1355L6.5001 86.2595L3.8147e-05 91.7593ZM16.0685 87.9974L17.1375 87.0687L16.5382 87.668L16.0685 87.9974ZM21.7869 79.3344L20.7179 80.263L21.1876 79.9337L21.7869 79.3344ZM12.3607 95.0755L13.4298 94.1469L12.8304 94.7462L12.3607 95.0755ZM42.7176 59.3801L43.2789 58.8187L43.0684 59.1696L42.7877 59.4502L42.2966 59.801L42.5772 59.3801H42.7176ZM26.3124 49.3152L24.3599 51.2676L23.996 51.3918L22.8956 52.732L24.4798 51.3875L25.456 50.4113L26.3124 49.3152ZM39.0689 63.3097L38.5777 63.6606L39.56 62.6782L39.0689 63.3097ZM20.3574 55.8032L19.3751 56.7856L19.8662 56.4347L20.3574 55.8032ZM39.9297 64.195L41.5504 62.3779L41.534 62.5907L43.5967 60.528L42.9746 61.2811L40.8628 63.5238L40.961 63.1637L39.9297 64.195ZM22.3921 55.457L21.3998 56.5696L22.0313 55.9381L21.9711 56.1587L23.2642 54.7854L23.6451 54.3243L22.3821 55.5873L22.3921 55.457ZM40.6473 92.4498L45.0485 88.0485L43.0066 90.4079L40.806 92.6085L37.3463 95.7507L39.9384 92.8412L40.6473 92.4498ZM18.5042 48.7973L11.5457 55.7558L10.4249 56.3746L6.32684 60.9746L11.7967 56.0067L15.2759 52.5275L18.5042 48.7973ZM32.7113 78.139L31.1131 79.7372L30.8432 79.8668L29.9145 80.9358L31.1833 79.8074L31.9823 79.0083L32.7113 78.139ZM21.7577 93.9525L31.2855 84.0344L30.8324 84.8777L42.4999 73.2102L38.7408 77.2295L26.5552 89.6753L27.5914 88.1187L21.7577 93.9525ZM98.5132 90.0591L89.9224 97.9224L93.5769 94.9953L98.5132 90.0591ZM97.8456 80.2105L99.5027 78.6937L98.5506 79.6459L97.8456 80.2105ZM88.5656 56.4599L78.9205 65.7009L82.1262 63.3036L78.1413 67.2885L73.7522 70.8692L74.7195 70.5082L67.717 78.117L63.992 81.0336L58.0146 87.011L63.4289 81.7988L66.3887 79.4454L68.1212 78.5213L70.5757 75.6625L73.0302 72.8038L76.194 69.64L78.3434 67.4906L84.3208 61.5132L82.6575 62.7723L88.5656 56.4599ZM85.1893 67.0375L83.7304 68.356L84.3561 67.8707L85.1893 67.0375ZM90.7969 58.2022L99.2725 50.5418L94.4317 55.3826L90.7969 58.2022ZM79.377 76.2172L77.9182 77.5357L78.5438 77.0504L79.377 76.2172ZM59.4922 91.7253L56.4011 94.1231L60.0049 90.8659L63.6087 87.6087L59.4922 91.7253ZM63.8833 75.4153L46 92.3896L49.6884 89.1193L53.3767 85.8491L63.8833 75.4153ZM71.6063 55.0765L69.6609 57.0219L69.3475 57.1949L68.2018 58.481L69.731 57.0921L70.7037 56.1194L71.6063 55.0765ZM55.1405 71.6857L61.4131 65.4131L57.958 69.1267L55.1405 71.6857ZM65.8396 69.4497L61.7138 73.7138L64.2308 71.1968L63.7637 71.8484L69.0313 66.4886L70.6632 64.7645L65.6292 69.7985L65.8396 69.4497ZM53.0034 65.4955L58.2258 59.8914L58.0558 60.4431L64.5517 53.9472L62.5136 56.2398L55.7841 63.2238L56.2513 62.2475L53.0034 65.4955ZM97.0997 71.2032L79.6514 88.6515L86.7697 80.814L97.0997 71.2032ZM35.1848 56.2513L31.93 59.9006L34.0012 57.8294L33.804 58.5527L38.0451 54.0485L39.2945 52.5361L35.1519 56.6787L35.1848 56.2513ZM66.8712 26.2471L78.1907 14.3099L77.7244 15.394L91.6784 1.4399L87.233 6.29715L72.7096 21.2323L73.8482 19.2701L66.8712 26.2471ZM28.0473 68.2068L20.4355 76.375L25.1695 71.641L24.4884 73.0639L34.297 62.8844L37.2675 59.5429L27.7995 69.0109L28.0473 68.2068ZM8.94067 39.5658L14.1631 33.9617L13.993 34.5134L20.4889 28.0175L18.4509 30.3101L11.7213 37.2941L12.1886 36.3178L8.94067 39.5658ZM99.7403 26L88 37.7404L93.2735 32.9508L99.7403 26ZM1.93388 8.08743L4.77765 5.04974L4.67856 5.34275L8.20743 1.81388L7.09578 3.05481L3.4355 6.84437L3.69832 6.32299L1.93388 8.08743ZM54.4485 44.211L48.5985 50.061L47.6563 50.5813L44.211 54.4485L48.8095 50.272L51.7345 47.347L54.4485 44.211Z" fill="rgba(0, 0, 0, 0.1)" fill-rule="evenodd" clip-rule="evenodd"></path></pattern></defs><g class="TA== invisible" style="opacity:0"><g class="shape"><path d="M-1.600310 -0.578379 L101.045551 1.811030 L100.253697 98.234072 L0.925556 101.532483" transform="translate(0 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><path d="M0.857263 0.963884 C19.680695 0.757858, 39.440775 -2.135477, 99.206405 0.392335 M-0.648665 0.264598 C22.574641 -0.049732, 44.356770 -0.619404, 99.419625 0.752815 M101.536704 -1.749433 C100.175461 22.980488, 100.866997 41.859670, 101.390547 99.130645 M100.297677 -0.799274 C100.871619 25.979457, 99.895151 53.706463, 100.406876 100.352243 M101.052801 99.786559 C79.463180 101.785489, 55.181911 101.241964, 1.836456 99.596476 M99.056573 99.856267 C62.320868 100.492737, 25.613406 100.221272, 0.938949 100.041844 M-0.720604 99.718532 C-0.190702 69.790687, -1.923135 42.818132, 0.591800 -1.206080 M0.217956 100.998223 C-2.006200 62.969434, -1.500146 26.346256, 0.440740 0.988030" transform="translate(0 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><rect width="100" height="100" transform="translate(0 0)" class=" sketch-overlay-B6"></rect></g></g><g class="aGVsbG8="><g class="shape"><path d="M-1.600310 -0.578379 L93.045551 1.811030 L92.253697 64.234072 L0.925556 67.532483" transform="translate(200 17)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><path d="M0.857263 0.963884 C18.080659 0.790283, 36.240703 -2.103052, 91.206405 0.392335 M-0.648665 0.264598 C20.803826 0.019342, 40.815140 -0.550330, 91.419625 0.752815 M93.536704 -1.749433 C92.489431 15.585410, 93.180967 27.069513, 93.390547 65.130645 M92.297677 -0.799274 C92.657560 16.854002, 91.681091 35.455552, 92.406876 66.352243 M93.052801 65.786559 C73.188560 67.627208, 50.632670 67.083683, 1.836456 65.596476 M91.056573 65.856267 C57.328168 66.474423, 23.628007 66.202959, 0.938949 66.041844 M-0.720604 65.718532 C0.302797 45.542204, -1.429636 28.321166, 0.591800 -1.206080 M0.217956 66.998223 C-1.587850 41.337487, -1.081795 17.082362, 0.440740 0.988030" transform="translate(200 17)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><rect width="92" height="66" transform="translate(200 17)" class=" sketch-overlay-B6"></rect></g><text x="246" y="55.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">Hello!</text></g><g class="Ug== invisible" style="opacity:0"><g class="shape"><path d="M-1.600310 -0.578379 L101.045551 1.811030 L100.253697 98.234072 L0.925556 101.532483" transform="translate(392 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><path d="M0.857263 0.963884 C19.680695 0.757858, 39.440775 -2.135477, 99.206405 0.392335 M-0.648665 0.264598 C22.574641 -0.049732, 44.356770 -0.619404, 99.419625 0.752815 M101.536704 -1.749433 C100.175461 22.980488, 100.866997 41.859670, 101.390547 99.130645 M100.297677 -0.799274 C100.871619 25.979457, 99.895151 53.706463, 100.406876 100.352243 M101.052801 99.786559 C79.463180 101.785489, 55.181911 101.241964, 1.836456 99.596476 M99.056573 99.856267 C62.320868 100.492737, 25.613406 100.221272, 0.938949 100.041844 M-0.720604 99.718532 C-0.190702 69.790687, -1.923135 42.818132, 0.591800 -1.206080 M0.217956 100.998223 C-2.006200 62.969434, -1.500146 26.346256, 0.440740 0.988030" transform="translate(392 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><rect width="100" height="100" transform="translate(392 0)" class=" sketch-overlay-B6"></rect></g></g><g class="KEwgLS0gaGVsbG8pWzBd"><path d="M102 50 C140.202656 50.428631, 160.481942 49.840123, 197.000044 49.170064 M102.581585 49.719938 C140.225592 49.095546, 159.737471 50.496473, 197.005155 49.543683" fill="none" class="connection stroke-B1" style="stroke-width:2;" mask="url(#d2-1115259441)"></path></g><g class="KGhlbGxvIC0mZ3Q7IFIpWzBd"><marker id="mk-d2-1115259441-3488378134" markerWidth="10" markerHeight="12" refX="7" refY="6" viewBox="0 0 10 12" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0,0 10,6 0,12" fill="#0D32B2" class="connection fill-B1" stroke-width="2"></polygon> </marker><path d="M294 50 C332.202656 50.428631, 352.481942 49.840123, 387.000044 49.170064 M294.581585 49.719938 C332.225592 49.095546, 351.737471 50.496473, 387.005155 49.543683" fill="none" class="connection stroke-B1" style="stroke-width:2;" mask="url(#d2-1115259441)"></path><path d="M-8.527627 -3.097061 L1.749550 0.558791 L-8.562935 4.521533" stroke="none" class="connection fill-B1" style="stroke-width:0;" transform="translate(388.000000 50.000000) rotate(0)"></path> <path d="M-10.153731 -4.038897 C-7.293657 -2.964754, -5.552453 -3.126871, 0.222305 -0.654474 M-10.160117 -4.253535 C-7.616436 -2.677663, -5.569656 -2.320404, -0.086565 0.272291 M0.578048 -0.807164 C-2.240460 1.133634, -3.845699 1.135504, -9.579367 4.140709 M-0.217907 -0.322328 C-3.660571 0.941126, -7.003142 2.167050, -10.100296 3.840861 M-9.957758 4.629247 C-9.937438 2.794817, -10.508655 0.509238, -9.330834 -3.522818 M-10.354741 4.285014 C-9.712366 0.996453, -9.805329 -1.235319, -9.648840 -4.366524" fill="none" class="connection stroke-B1" style="stroke-width:2;" transform="translate(388.000000 50.000000) rotate(0)"></path></g><mask id="d2-1115259441" maskUnits="userSpaceOnUse" x="-101" y="-101" width="694" height="302"><rect x="-101" y="-101" width="694" height="302" fill="white"></rect></mask></svg></svg>
+</div><h3 id="using-d2-directly">Using d2 directly </h3>
+<p>Output to stderr is also displayed.</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">env {cmd=d2 args=["--scale" "0.75" "--pad" "0" "--sketch" "$input_file" "-"] output=html}</span>
+<span class="token code-block language-env">classes: {
+  invisible: {
+    style.opacity: 0
+    label: ""
+  }
+}
+
+direction: right
+L.class: invisible
+hello: "Hello!"
+R.class: invisible
+L -- hello -&gt; R</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-8" data-cmd="d2"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><!--?xml version="1.0" encoding="utf-8"?--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.10.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 494 102" width="371" height="77"><svg class="d2-1115259441 d2-svg" width="494" height="102" viewBox="-1 -1 494 102"><rect x="-1" y="-1" width="494" height="102" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0"></rect><style type="text/css">
+.d2-1115259441 .text-bold {
+	font-family: "d2-1115259441-font-bold";
+}
+@font-face {
+	font-family: d2-1115259441-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}</style><style type="text/css">.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-1115259441 .fill-N1{fill:#0A0F25;}
+		.d2-1115259441 .fill-N7{fill:#FFFFFF;}
+		.d2-1115259441 .fill-B1{fill:#0D32B2;}
+		.d2-1115259441 .fill-B6{fill:#F7F8FE;}
+		.d2-1115259441 .stroke-B1{stroke:#0D32B2;}
+		.d2-1115259441 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.sketch-overlay-B6{fill:url(#streaks-bright-d2-1115259441);mix-blend-mode:darken}</style><defs><pattern id="streaks-bright-d2-1115259441" patternUnits="userSpaceOnUse" width="100" height="100"><path d="M58.1193 0H58.1703L55.4939 2.67644L58.1193 0ZM45.7725 0H45.811L41.2851 4.61498L42.7191 3.29325L37.0824 8.92997L35.0554 10.9569L32.0719 13.9404L29.6229 16.5017L27.1738 19.0631L25.8089 20.2034L23.2195 22.6244L18.181 27.6068L23.8178 21.97L27.0615 18.9508L33.8666 11.9773L33.1562 12.5194L37.0262 8.87383L40.784 5.11602L38.0299 7.64561L45.7725 0ZM23.1079 0H23.108L21.5814 1.66688L20.3126 2.79534L23.1079 0ZM7.53869 0H7.54254L7.50005 0.035944L7.53869 0ZM2.49995 0H2.52362L0.900245 1.59971L2.49995 0ZM0 3.64398V3.60744L0.278386 3.36559L0 3.64398ZM0 18.6564V18.5398L0.67985 17.8416L3.4459 15.0755L1.15701 17.1333L2.78713 15.6022L6.01437 12.507L8.5168 9.87253L5.15803 13.2313L11.0357 7.25453L10.4926 7.89678L13.6868 4.7686L8.54982 9.90555L7.05177 11.5687L4.68087 13.9396L0.729379 17.8911L3.01827 15.8333L0 18.6564ZM0 69.2431V69.178L1.64651 67.4763L1.46347 67.7796L5.84063 63.4025L4.42167 64.9016L0 69.4007V69.3408L0.247596 68.9955L0 69.2431ZM2.51594 100H2.49238L5.19989 97.2925L7.70071 95.0162L12.8713 89.6772L12.3094 90.0707L15.288 87.3167L18.1542 84.4504L16.0269 86.3532L22.8752 79.6172L18.5364 84.0683L19.6435 83.0734L15.3441 87.3728L13.798 88.9189L11.5224 91.1945L9.66768 93.1615L7.81297 95.1285L6.74529 95.9716L4.75024 97.7983L2.51594 100ZM7.54255 100H7.5387L9.81396 97.884L8.46606 99.2189L7.54255 100ZM45.8189 100H45.7807L46.9912 98.8047L45.8189 100ZM58.1784 100H58.1272L62.2952 95.7511L66.1408 91.9055L63.0037 94.8115L65.2507 92.6635L69.7117 88.3346L73.2165 84.6977L68.5469 89.3673L76.7379 81.0773L75.9634 81.9509L80.3913 77.5889L73.2496 84.7307L71.1346 87.0107L67.8384 90.3069L62.3447 95.8006L65.4818 92.8947L61.2625 96.9159L58.1784 100ZM75.4277 100H75.229L82.1834 92.9039L81.3403 93.5787L86.0063 89.1371L90.5601 84.5833L87.2464 87.6725L98.0937 76.9375L91.1673 83.9761L92.8932 82.3625L86.0625 89.1933L83.6062 91.6496L79.9907 95.265L77.011 98.357L75.4277 100ZM100 18.5398V18.6563L99.9556 18.6979L95.8065 22.847L100 18.5398ZM100 3.60743V3.64398L99.6791 3.9649L99.2094 4.29428L100 3.60743ZM75.4201 0L74.0312 1.4412L72.401 2.84687L69.281 5.79854L63.1812 11.8422L70.0119 5.01151L73.919 1.32893L75.2214 0H75.4201ZM100 69.1858V69.2509L98.059 71.1919L100 69.1858ZM100 69.3486V69.4085L99.8414 69.5698L100 69.3486ZM41.9398 28.8254L53.6223 16.993L52.5215 18.2437L54.7428 16.0575L54.6875 16.0759L54.8008 16.0004L58.842 12.0231L54.9925 15.8726L55.1085 15.7953L54.898 16.0058L54.84 16.0251L48.6523 22.2128L45.6419 25.473L40.9389 30.1759L33.1007 38.0142L37.5866 33.878L31.558 39.6068L23.3278 47.837L33.0257 37.9393L38.5125 32.4525L34.0266 36.5887L37.2369 33.5283L43.6074 27.3576L48.6023 22.1628L41.9398 28.8254ZM41.0977 17.0531L39.718 18.2925L40.312 17.8388L41.0977 17.0531ZM36.875 20.3106L48.1601 7.88137L42.3438 13.7478L36.875 20.3106ZM35.7125 25.8109L34.3328 27.0503L34.9268 26.5966L35.7125 25.8109ZM17.7022 39.7534L19.0819 38.514L18.8092 38.7867L36.7575 21.8045L23.1569 35.3051L13.5771 43.7372L18.1448 39.4154L17.7022 39.7534ZM3.48102 28.9281L1.53562 30.8735L1.22228 31.0465L0.0765686 32.3326L1.60579 30.9437L2.57849 29.971L3.48102 28.9281ZM0.953463 26.2027L19.5702 7.58594L9.31575 18.6078L0.953463 26.2027ZM23.7175 12.11L17.9339 18.0875L21.4622 14.5592L20.8074 15.4725L28.1915 7.95918L30.4791 5.54232L23.4224 12.599L23.7175 12.11ZM43.4641 43.1538L40.7872 46.1552L42.4907 44.4517L42.3285 45.0465L45.8166 41.3421L46.8441 40.0983L43.4371 43.5053L43.4641 43.1538ZM1.32715 48.3271L8.0918 41.5625L4.3657 45.5674L1.32715 48.3271ZM11.1479 31.2556L11.5689 30.975L11.3584 31.1855L11.1479 31.2556ZM11.9898 27.4667L12.2003 27.2562L11.7793 27.5369L11.9898 27.4667ZM11.3585 34.5531L11.148 34.7636L10.9375 34.8338L11.3585 34.5531ZM72.929 28.5457L82.2965 19.0792L81.4043 20.0705L86.4597 15.0811L78.2983 23.2425L75.8697 25.8362L72.1029 29.603L65.8249 35.881L69.3934 32.5437L64.5858 37.1531L57.994 43.745L65.7754 35.8314L70.17 31.4369L66.6015 34.7742L69.1623 32.3125L74.2507 27.3562L78.2653 23.2095L72.929 28.5457ZM82.6674 1.83549L84.3245 0.31872L83.3724 1.27088L82.6674 1.83549ZM64.5872 16.1312L62.9301 17.648L63.6351 17.0834L64.5872 16.1312ZM70.868 9.85044L80.0048 1.1214L74.6221 6.47142L70.868 9.85044ZM90.2409 41.9448L70.7578 61.4279L79.5093 53.4795L90.2409 41.9448ZM91.8088 42.5434L95.3963 38.8357L95.2132 39.139L99.5904 34.7618L98.1714 36.261L93.5912 40.9214L93.9973 40.3549L91.8088 42.5434ZM94.331 12.8233L89.9853 17.1691L89.2853 17.5555L86.7259 20.4284L90.142 17.3258L92.3149 15.1529L94.331 12.8233ZM44.7972 62.3259L76.9824 30.1406L59.2542 49.1955L44.7972 62.3259ZM77.1482 40.321L70.1709 47.5323L70 47.6463L70.0895 47.6164L68.1916 49.5779L70.185 47.5846L70.2105 47.5761L70.421 47.3656L70.37 47.3996L73.6557 44.1139L72.6416 45.5283L84.0768 33.893L87.6194 30.1502L76.6913 41.0783L77.1482 40.321ZM50.5355 34.3137L72.6617 12.1875L60.4955 25.3084L50.5355 34.3137ZM70.2104 44.0681L70.6314 43.7875L70.4209 43.998L70.2104 44.0681ZM71.263 40.0687L70.842 40.3494L71.0525 40.2792L71.263 40.0687ZM55.1084 12.4355L55.3189 12.225L54.8979 12.5056L55.1084 12.4355ZM48.8718 15.5785L60.2075 4.70496L49.4056 15.4006L48.8718 15.5785ZM23.7636 57.4491L29.9099 51.5854L26.1656 55.6123L27.2361 54.8244L23.435 58.6255L22.0681 59.9924L20.0562 62.0042L18.5082 63.8349L16.9601 65.6656L15.8328 66.2277L13.9315 67.7051L10.4821 71.0132L14.2832 67.2121L16.6775 65.383L21.1113 60.5253L20.477 60.7357L23.2937 58.4842L25.8277 55.9502L23.7636 57.4491ZM48.3825 74.1824L44.8832 77.8523L46.9145 75.8211L45.4748 77.4881L43.4493 79.2862L42.4082 80.1568L43.9215 79.0414L42.2487 80.7143L39.3752 83.8151L41.8844 81.3059L43.8473 79.6842L42.334 80.7995L44.7237 78.4098L46.1576 76.976L46.9713 75.8779L50.078 72.7713L48.1093 74.6262L48.3825 74.1824ZM29.2877 62.9906L29.0772 63.2011L28.8667 63.2713L29.2877 62.9906ZM29.7088 59.4823L29.9193 59.2719L29.4983 59.5525L29.7088 59.4823ZM29.0772 66.5687L28.8667 66.7792L28.6562 66.8494L29.0772 66.5687ZM22.9729 68.748L23.1834 68.5375L22.7624 68.8181L22.9729 68.748ZM3.8147e-05 91.7593L13.2499 79.1355L6.5001 86.2595L3.8147e-05 91.7593ZM16.0685 87.9974L17.1375 87.0687L16.5382 87.668L16.0685 87.9974ZM21.7869 79.3344L20.7179 80.263L21.1876 79.9337L21.7869 79.3344ZM12.3607 95.0755L13.4298 94.1469L12.8304 94.7462L12.3607 95.0755ZM42.7176 59.3801L43.2789 58.8187L43.0684 59.1696L42.7877 59.4502L42.2966 59.801L42.5772 59.3801H42.7176ZM26.3124 49.3152L24.3599 51.2676L23.996 51.3918L22.8956 52.732L24.4798 51.3875L25.456 50.4113L26.3124 49.3152ZM39.0689 63.3097L38.5777 63.6606L39.56 62.6782L39.0689 63.3097ZM20.3574 55.8032L19.3751 56.7856L19.8662 56.4347L20.3574 55.8032ZM39.9297 64.195L41.5504 62.3779L41.534 62.5907L43.5967 60.528L42.9746 61.2811L40.8628 63.5238L40.961 63.1637L39.9297 64.195ZM22.3921 55.457L21.3998 56.5696L22.0313 55.9381L21.9711 56.1587L23.2642 54.7854L23.6451 54.3243L22.3821 55.5873L22.3921 55.457ZM40.6473 92.4498L45.0485 88.0485L43.0066 90.4079L40.806 92.6085L37.3463 95.7507L39.9384 92.8412L40.6473 92.4498ZM18.5042 48.7973L11.5457 55.7558L10.4249 56.3746L6.32684 60.9746L11.7967 56.0067L15.2759 52.5275L18.5042 48.7973ZM32.7113 78.139L31.1131 79.7372L30.8432 79.8668L29.9145 80.9358L31.1833 79.8074L31.9823 79.0083L32.7113 78.139ZM21.7577 93.9525L31.2855 84.0344L30.8324 84.8777L42.4999 73.2102L38.7408 77.2295L26.5552 89.6753L27.5914 88.1187L21.7577 93.9525ZM98.5132 90.0591L89.9224 97.9224L93.5769 94.9953L98.5132 90.0591ZM97.8456 80.2105L99.5027 78.6937L98.5506 79.6459L97.8456 80.2105ZM88.5656 56.4599L78.9205 65.7009L82.1262 63.3036L78.1413 67.2885L73.7522 70.8692L74.7195 70.5082L67.717 78.117L63.992 81.0336L58.0146 87.011L63.4289 81.7988L66.3887 79.4454L68.1212 78.5213L70.5757 75.6625L73.0302 72.8038L76.194 69.64L78.3434 67.4906L84.3208 61.5132L82.6575 62.7723L88.5656 56.4599ZM85.1893 67.0375L83.7304 68.356L84.3561 67.8707L85.1893 67.0375ZM90.7969 58.2022L99.2725 50.5418L94.4317 55.3826L90.7969 58.2022ZM79.377 76.2172L77.9182 77.5357L78.5438 77.0504L79.377 76.2172ZM59.4922 91.7253L56.4011 94.1231L60.0049 90.8659L63.6087 87.6087L59.4922 91.7253ZM63.8833 75.4153L46 92.3896L49.6884 89.1193L53.3767 85.8491L63.8833 75.4153ZM71.6063 55.0765L69.6609 57.0219L69.3475 57.1949L68.2018 58.481L69.731 57.0921L70.7037 56.1194L71.6063 55.0765ZM55.1405 71.6857L61.4131 65.4131L57.958 69.1267L55.1405 71.6857ZM65.8396 69.4497L61.7138 73.7138L64.2308 71.1968L63.7637 71.8484L69.0313 66.4886L70.6632 64.7645L65.6292 69.7985L65.8396 69.4497ZM53.0034 65.4955L58.2258 59.8914L58.0558 60.4431L64.5517 53.9472L62.5136 56.2398L55.7841 63.2238L56.2513 62.2475L53.0034 65.4955ZM97.0997 71.2032L79.6514 88.6515L86.7697 80.814L97.0997 71.2032ZM35.1848 56.2513L31.93 59.9006L34.0012 57.8294L33.804 58.5527L38.0451 54.0485L39.2945 52.5361L35.1519 56.6787L35.1848 56.2513ZM66.8712 26.2471L78.1907 14.3099L77.7244 15.394L91.6784 1.4399L87.233 6.29715L72.7096 21.2323L73.8482 19.2701L66.8712 26.2471ZM28.0473 68.2068L20.4355 76.375L25.1695 71.641L24.4884 73.0639L34.297 62.8844L37.2675 59.5429L27.7995 69.0109L28.0473 68.2068ZM8.94067 39.5658L14.1631 33.9617L13.993 34.5134L20.4889 28.0175L18.4509 30.3101L11.7213 37.2941L12.1886 36.3178L8.94067 39.5658ZM99.7403 26L88 37.7404L93.2735 32.9508L99.7403 26ZM1.93388 8.08743L4.77765 5.04974L4.67856 5.34275L8.20743 1.81388L7.09578 3.05481L3.4355 6.84437L3.69832 6.32299L1.93388 8.08743ZM54.4485 44.211L48.5985 50.061L47.6563 50.5813L44.211 54.4485L48.8095 50.272L51.7345 47.347L54.4485 44.211Z" fill="rgba(0, 0, 0, 0.1)" fill-rule="evenodd" clip-rule="evenodd"></path></pattern></defs><g class="TA== invisible" style="opacity:0"><g class="shape"><path d="M-1.600310 -0.578379 L101.045551 1.811030 L100.253697 98.234072 L0.925556 101.532483" transform="translate(0 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><path d="M0.857263 0.963884 C19.680695 0.757858, 39.440775 -2.135477, 99.206405 0.392335 M-0.648665 0.264598 C22.574641 -0.049732, 44.356770 -0.619404, 99.419625 0.752815 M101.536704 -1.749433 C100.175461 22.980488, 100.866997 41.859670, 101.390547 99.130645 M100.297677 -0.799274 C100.871619 25.979457, 99.895151 53.706463, 100.406876 100.352243 M101.052801 99.786559 C79.463180 101.785489, 55.181911 101.241964, 1.836456 99.596476 M99.056573 99.856267 C62.320868 100.492737, 25.613406 100.221272, 0.938949 100.041844 M-0.720604 99.718532 C-0.190702 69.790687, -1.923135 42.818132, 0.591800 -1.206080 M0.217956 100.998223 C-2.006200 62.969434, -1.500146 26.346256, 0.440740 0.988030" transform="translate(0 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><rect width="100" height="100" transform="translate(0 0)" class=" sketch-overlay-B6"></rect></g></g><g class="aGVsbG8="><g class="shape"><path d="M-1.600310 -0.578379 L93.045551 1.811030 L92.253697 64.234072 L0.925556 67.532483" transform="translate(200 17)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><path d="M0.857263 0.963884 C18.080659 0.790283, 36.240703 -2.103052, 91.206405 0.392335 M-0.648665 0.264598 C20.803826 0.019342, 40.815140 -0.550330, 91.419625 0.752815 M93.536704 -1.749433 C92.489431 15.585410, 93.180967 27.069513, 93.390547 65.130645 M92.297677 -0.799274 C92.657560 16.854002, 91.681091 35.455552, 92.406876 66.352243 M93.052801 65.786559 C73.188560 67.627208, 50.632670 67.083683, 1.836456 65.596476 M91.056573 65.856267 C57.328168 66.474423, 23.628007 66.202959, 0.938949 66.041844 M-0.720604 65.718532 C0.302797 45.542204, -1.429636 28.321166, 0.591800 -1.206080 M0.217956 66.998223 C-1.587850 41.337487, -1.081795 17.082362, 0.440740 0.988030" transform="translate(200 17)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><rect width="92" height="66" transform="translate(200 17)" class=" sketch-overlay-B6"></rect></g><text x="246" y="55.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">Hello!</text></g><g class="Ug== invisible" style="opacity:0"><g class="shape"><path d="M-1.600310 -0.578379 L101.045551 1.811030 L100.253697 98.234072 L0.925556 101.532483" transform="translate(392 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><path d="M0.857263 0.963884 C19.680695 0.757858, 39.440775 -2.135477, 99.206405 0.392335 M-0.648665 0.264598 C22.574641 -0.049732, 44.356770 -0.619404, 99.419625 0.752815 M101.536704 -1.749433 C100.175461 22.980488, 100.866997 41.859670, 101.390547 99.130645 M100.297677 -0.799274 C100.871619 25.979457, 99.895151 53.706463, 100.406876 100.352243 M101.052801 99.786559 C79.463180 101.785489, 55.181911 101.241964, 1.836456 99.596476 M99.056573 99.856267 C62.320868 100.492737, 25.613406 100.221272, 0.938949 100.041844 M-0.720604 99.718532 C-0.190702 69.790687, -1.923135 42.818132, 0.591800 -1.206080 M0.217956 100.998223 C-2.006200 62.969434, -1.500146 26.346256, 0.440740 0.988030" transform="translate(392 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><rect width="100" height="100" transform="translate(392 0)" class=" sketch-overlay-B6"></rect></g></g><g class="KEwgLS0gaGVsbG8pWzBd"><path d="M102 50 C140.202656 50.428631, 160.481942 49.840123, 197.000044 49.170064 M102.581585 49.719938 C140.225592 49.095546, 159.737471 50.496473, 197.005155 49.543683" fill="none" class="connection stroke-B1" style="stroke-width:2;" mask="url(#d2-1115259441)"></path></g><g class="KGhlbGxvIC0mZ3Q7IFIpWzBd"><marker id="mk-d2-1115259441-3488378134" markerWidth="10" markerHeight="12" refX="7" refY="6" viewBox="0 0 10 12" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0,0 10,6 0,12" fill="#0D32B2" class="connection fill-B1" stroke-width="2"></polygon> </marker><path d="M294 50 C332.202656 50.428631, 352.481942 49.840123, 387.000044 49.170064 M294.581585 49.719938 C332.225592 49.095546, 351.737471 50.496473, 387.005155 49.543683" fill="none" class="connection stroke-B1" style="stroke-width:2;" mask="url(#d2-1115259441)"></path><path d="M-8.527627 -3.097061 L1.749550 0.558791 L-8.562935 4.521533" stroke="none" class="connection fill-B1" style="stroke-width:0;" transform="translate(388.000000 50.000000) rotate(0)"></path> <path d="M-10.153731 -4.038897 C-7.293657 -2.964754, -5.552453 -3.126871, 0.222305 -0.654474 M-10.160117 -4.253535 C-7.616436 -2.677663, -5.569656 -2.320404, -0.086565 0.272291 M0.578048 -0.807164 C-2.240460 1.133634, -3.845699 1.135504, -9.579367 4.140709 M-0.217907 -0.322328 C-3.660571 0.941126, -7.003142 2.167050, -10.100296 3.840861 M-9.957758 4.629247 C-9.937438 2.794817, -10.508655 0.509238, -9.330834 -3.522818 M-10.354741 4.285014 C-9.712366 0.996453, -9.805329 -1.235319, -9.648840 -4.366524" fill="none" class="connection stroke-B1" style="stroke-width:2;" transform="translate(388.000000 50.000000) rotate(0)"></path></g><mask id="d2-1115259441" maskUnits="userSpaceOnUse" x="-1" y="-1" width="494" height="102"><rect x="-1" y="-1" width="494" height="102" fill="white"></rect></mask></svg></svg>
+success: successfully compiled 7qsvgbtbw_code_chunk.d2 to - in 9.426376ms
+</div></div><h3 id="using-d2-through-pikfit">Using d2 through pikfit </h3>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">env {cmd=pikfit args=[--d2 -W 75% --pad 0 --sketch] output=html}</span>
+<span class="token code-block language-env">classes: {
+  invisible: {
+    style.opacity: 0
+    label: ""
+  }
+}
+
+direction: right
+L.class: invisible
+hello: "Hello!"
+R.class: invisible
+L -- hello -&gt; R</span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-9" data-cmd="pikfit"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><figure class="pikfit" style="break-inside:avoid;display:flex;flex-direction:column;margin:auto;">
+<!--?xml version="1.0" encoding="utf-8"?-->
+<svg style="width:75%;margin:auto;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.10.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 494 102">
+<svg style="width:75%;margin:auto;" class="d2-1115259441 d2-svg" viewBox="-1 -1 494 102"><rect x="-1" y="-1" width="494" height="102" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0"></rect><style type="text/css">
+.d2-1115259441 .text-bold {
+	font-family: "d2-1115259441-font-bold";
+}
+@font-face {
+	font-family: d2-1115259441-font-bold;
+	src: url("data:application/font-woff;base64,d09GRgABAAAAABDIAA4AAAAAGyQAAQKPAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABRAAAAGAAAABgY8E/zmNtYXAAAAGkAAAATAAAAEwA0wFWY3Z0IAAAAfAAAABKAAAASgVEEfRmcGdtAAACPAAABxIAAA4MYi79fGdhc3AAAAlQAAAACAAAAAgAAAAQZ2x5ZgAACVgAAARbAAAFzgm6JbloZWFkAAANtAAAADYAAAA2HceN7GhoZWEAAA3sAAAAJAAAACQIDQGjaG10eAAADhAAAAAYAAAAGAyPAeFsb2NhAAAOKAAAAA4AAAAOBmME0G1heHAAAA44AAAAIAAAACACLBPRbmFtZQAADlgAAAGtAAAD5F+agdBwb3N0AAAQCAAAACAAAAAg/34AFHByZXAAABAoAAAAngAAALJqvdaoAAQCVwK8AAUAAAKKAlgAAABLAooCWAAAAV4AFAE+AAAAAAAAAAAAAAAAoAAAf1AAAEsAAAAAAAAAAEdPT0cAoAAN+wIDhP6iAAAErAFqAAABkwAAAAACCAKoAAAAIAADAAAAAQADAAEAAAAMAAQAQAAAAAwACAACAAQAIQBIAGUAbABv//8AAAAhAEgAZQBsAG/////i/7n/nf+Y/5YAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoAagBqAGoCsAAKAvYB5v/7/uYCsAAKAvYCEv/7/uYAGAAYABgAGALXATMC1wEzAAB4nKyW+XfbxhHHd0GQOiJLsnXYDVJ3kDVUl1jQSus4jM04ClYU46hpaVluAadpAZFy7yPp5d73xfwz36XaV/e3/Gl9syBVyZHS1/eqHzRf7Hx2Z3dmsASEJoiHWTcn2n0qFu/vovHgUYabAa7nxWMaPczgReW/ZsWsGAzUQRCGEDmEUdtjIYUp0gRSg4rHCTytQhUmqGkaHtVW10RqsGKoKFLrrZrURjUDz+w/ISwoeMaUQ/j9J2PP80yRIjx8IeTR8eKaTF8geEal4xW5YopUQfSzw3y8Lj0X0NeoxVgzGcfDujETIKAh4cM+/I1H4+vygukOumh0sxC1KN97JwtVGIwyQr+fhdjKA0KbVTvPyVZ0OcT1fhZOngib7N9k8sN+Ro9pNCoJ8/2sCAjEvnlWt1jdKoIiz/MAXoQFM4DYyyB2GQ6xYIJdXGV1dbd8uiwGTDyti4M8H5Y5ZJznkxPkNMS6UWmeoK6pS/CjckiYMf0MMyrFrEqDMMwhiwQNl27UYhramYOU2MnHDart8394RXeAejMkzBoa0Qgytpv1CP7G/azoB+Venqk8zAlbDzLIOOC8TLaSYEZjzsRj4VVlntWYU6kiCJWW8A4eQw4gC8w0E8xp4t0umsFTXxwQr4CtImek2Ha7ndfjuUVhumkzPG6c5/TpRlqoVpGxgjDwo4K6I1VyUV2yRcAFAQXYOk4YapEqt6sQF86Zjmv9DCLA1lmTFrn/VXp0YUHUuv0sDFSYN8MES9p6XhfDcjvBsoYsiLBk3uKTEZZUmmOZn/YywrKr10VNWHZJoae+GIxUiYumoFFBuKhSleCS3t3PrD/czq/hwqF6kmBF797Pdh9Ug0GYX8OKG1/VVlwyDzN76ZKBLFNcjPmVgxeldon/LXtRCrmuCLWon1lOJ/woHY2Iwy43QwVZTnVQ+XmKFzlvjiXTw7LpFfBOF+ucElohVtQ2pIG4O5ZSuuqtaWGF193PcEml1MWiSnFBwStSKv555YoUF8WKSNOUM7CqUsjSrs7G+CAOXswTrGsr1uIEl7WVbK9o67H9hLY1ts9r67MNtK2zfUHbBttPajvD9qq2s2w/pe0c21iraf7RKHb3M0UtyHf5bUmgTzjXj53vVc7khHPj2Pl+5SQtsBSfe07I8h/VUfmcJ88XaisoTvCitpKt0tZje03bGttIW5/thrZ1tp/WtsH2urYzbD+j7SzbprZzbFuaOq5hb2gqcKUgoyALw5czv4Qt7tlNjRsxbjQTvKSJenRONVXZVnyxfywR8Ok/Oy2xXWx0uePwUtPW5Vo328xdFT93Ij3nMTc1vex2/rIWE6b70ZiQ8Zl74XGx/nfBf9t3VdvelGt81luaOtQ7Z/8QpmwneEW3LncStP8bCmkG7QSvauuJ9Yha1OMrAV50bzTqqZ4qKTsI+NZV6bgt5dpqM8FtDbGOyyqFH8GPHGYXRIrnTHw4aimizqid4M5pjFoOJDRUOqUJBd8pW/ezI5/qFBz5G/Xn85Rv2nlDI+VmqJ0CDfPs61rwbVf9KvmmGCrUTTnsZ/BNGaBuCr7pnp1TKiL4G2qnbAcK82aHf7HmjYtS0FlBFEdRaJiCi1GPStQ/sir8jZJ/rXgTtagYTm7S/8TKE3SmuSAi1DcmuVCddoLXjl2Yd/4d1eOgXMW7U587TJVpiP2sRR0Vut9bL5pktX5cCjQi1KN7J79dqiKe0QJqUi3FLf/6iZ2YabkK/sB59sjTEm9pRS3O4g4um6wf7OUZdfKW3ZSrcYI3Tnn3gv4pb3rm3I+bYTRux2dNmgLbGnfiEVGHe2zUPh9Fw7SwGSfouiNzG29UmS+xoNLq6NygijrUUu3J+jvazvtROp3yP7Z07//VxXwmvsc6qh2EJ/olzCf77GkrbsfTrLyprbgTh2qSF9U+nYJ7GmKteu3Hgt/wlRZuNRO8dc74rrZCrq7glWaCz2u82kzwNmexq6hFOyNVTrP1Bc0NjbfjBF/UYyF24gR9PRaSxX09lm5kT4+lG3nATC9OsM8Mi4fMsPgSMyy+rI+EECZOkOkj/nSKE+T6SFZjj/SRrMbeYU6y+gpzTr3LnFNfZc6pr3HMbpyg4JgsSo7J4oBjshgw82acYMgMi0NmWDxmhsXXOZ7YjhN8g+M59U2O59S3OJ5T32ZOsvoOc059lzmnvsecU9/XVnSOC/gD94StOMF7lXwjTvA+J909pXGCH2orJ8yPKsnMjx0jJ8xPtBWvHa/6U/fkZjypJM/4WSUZ/7m2cgL8opIM/LKSDPxKW3H3eL1fuyeH/6aSjP+2koz/Tls5AX5fSQb+UEkG/qiteP14vT+5J4f/uZKM/6WSjP9VWzkB/lZJBkaVZOADPX7OfdmiEYx9r9bNVBiEeZ7GmD1E7Vr/ia3LtW62mSf/HgBjTAFHAAAAAQAB//8AD3icdJPNbxvVGsbf9z1nzhl/1PZ8T/wVe6aeiWvnw2PHzk1uXae9t6pS5+OmvWqctipuK7URSKAgIZAQAqTuEFIldizbsqUs2MAfwALWwIoN/0CREAKhNmjiJlAkNqOZ9/xGet7neQ5wmAHAH+gNkJCCLBTg2mCkEDEo5Kdcx7ZMQ9dSChdISGwInCmMK+9KVIgp9A4AMA7sDhAiXQEivCEQCTfTaYB0Np3NnEglEypIkIYqnEY71HpVR5O1qlY1tKpW6zm9sBfKUDpyQVXxUSLx7DZ+9OwVHzef/bp71djdNa7uGru7CbqVTDz9WM3R/59+Q7mnT849eOA9fOQ/fOg/+AQQooNf6Ev6Akbw6cXHua2dgT7rEWGECm2fX1Y5V9iwMNBnPSIWoULb55dVzhU2HE3wPBAonJQ94BzHDBG1dYEAFmwULj6OtnYG5WMiPgPO2RgY+5P6C3B8Bogwfg6MRgMDYWtt0G/UK+XCFIxwR0q74XhBsLjY6fb8xU7Q8oL4tRsPuu3Itqx21O11+tQ7/HQsU1iWbVtmhqRlCuHHP3e6i50g9ObI9z0hMySF8O9nMjyLyPKtZjnLnZJT+y1lcEVK5AUvMyVNN3/C0JWEa1eKgiPTV/rtlGsXOFEyh8lM0iolo5n/NbiqmNPVIlfzn5n1UtV5oqYynX8tpEptVct3brbLCde2TVWoH+pRLeg606fLTHJCSmvhpe1aygSC6OAn/Jl0mIEl+PrzRVQEDi8+1rd2BhUVFSCm0B4IgWNAzK9zZAzG8tj7uUPvEYSCYu+Y/zsVJ3QSODHG91+AuUJ7wBjcPGIH9X/GANjoCGawPRqNBlOn6git+frSqSWvMl3StaQKMxgmpN1QDs3vUzuaJOJ7QRiEQeCXqR3FccVDFnXjeHwvQ3FyePrCW2vh2t3V5vp8cPbSrFzIJAUlSc6uFIzQtiuFen1QXgn9Un65Xcl3srO3Nv+9f73nn1uYu3y2JjkJVEqhrrgF21URbWfOK3nFZtvlPAUEXx0c4CpzoQYtaA8WSgiIQ0DAezxe6R4wRmMFiSzaCAOE2UbQCluuDTWsCWk3avEOk0rFssMgCINub7KMkEJIYcfPw5pOhsgTmsIIEZEY4YliOmlZDEkQYYqbjlGesY3yzHfZXMpOJgyZn7dy5Wz9br2yaiVWW8Vueu76fG3jZEb/vuo1m1W/0QSEawe/w4+sCQWoDErG8y0QxjRJEUHLQgEL7OgCxYL7bHJLpBCWGUu77zgSiYuUlDVDc5mhJ/PK9JybdpLu7fc+eL812+32X/92f+GlhWkfgCACoNeoCCYEsD6pqAOMPW9mbBuM+VGPLEBghGzvhfloYNgWQrloBXaQToKJZuxrdSKye6iwTHEzwkkzAt+LbY0l49kLbw8b5zw9yq++eWOpc+XlYe/mmZXdebfs5orNy/39YWe04ela8cydtdO3L4SvhpvL7f9UM26u9N/m+f4fAwDwAsoIAAABAAAAAQKPTsQNIF8PPPUADwPoAAAAANx18L4AAAAA3adWef+I/pcE/gSsAAEABgACAAAAAAAAAAEAAAOE/qIAAAUp/4j90QT+AAEAAAAAAAAAAAAAAAAAAAAGAgYAKALwADICKgAyAcQAxwEFAFwCpgAyAAAAYwExAecCSwKGAucAAAABAAAABgSrAAkAugAFAAIALgBdAI0AAAFZDgwAAwABeJycktFq1EAUhr+ktbRofQCvhqUXrdhkq1hKe9WKW4SFVSvibbKbTVLjTshMuuxe+xxe+CDio8kcZ0tWLUgJIR/MmfP/5z8BdvnOBsHmDvAj/Oo54El47TlkO0w9b3ASPvW8yV645fkBg+Cn5y16wTfP2+wFS887HX5IL/jk+VGHd4Mex54fcwwUWCw1hlNiYgxjGkpqLIYIQ0lFhKYhJ2bEgCEfKCgxKAZoZlgUV2imWOYkNGQoX1FRMiZjhiFjgqJlxoSMBoWlkNor3jBEMaKW2m7n4VqHZyg+ym3nzdUojojkVR1n67orNwk3JDJTQkol2nNK8eFOne4574Qtp6h7JjSXJ8KykImcBys6EWM0X3iPJpU53Iyvxf2QjFYUCj6TMaBlyZIFF7Sk3rHhkAs0FZN/JtHniD5nkq5lSkKLRUsyvxPd50YqT4h4wUFHR/2hpG6Vup0vGTHikrP/cLj63q3xCk3NQlLNJW/Fc/r0eek36rZ0933FWxo012SM5fa5TFzITtz5/l9bzP3OXZ/VRmJyNJpcZpj6/88QM73VPiRd0z74NQD3gZywAAAAAAMAAAAAAAD/ewAUAAAAAAAAAAAAAAAAAAAAAAAAAAB4nDTJMarCQBSF4TP3zYujAcVK0EJEQckqhjCdlWKRWycLcAk2QhpdSy4hMDEbcFfKJNj93zk4erzPmSj15Eq1Bgb5VTBKaywJSahmrWeGJkNvaRH1PU47Aw0Q4kQQpx0sbK8Wf4CTnSpPWWXLLLhwcgj2BsMAxyvZh+llblDalvnldzAzNxuaRzRNvPrcK/0Qgqv/iwjOfQcAm/IrhwAA");
+}</style><style type="text/css">.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-1115259441 .fill-N1{fill:#0A0F25;}
+		.d2-1115259441 .fill-N7{fill:#FFFFFF;}
+		.d2-1115259441 .fill-B1{fill:#0D32B2;}
+		.d2-1115259441 .fill-B6{fill:#F7F8FE;}
+		.d2-1115259441 .stroke-B1{stroke:#0D32B2;}
+		.d2-1115259441 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.sketch-overlay-B6{fill:url(#streaks-bright-d2-1115259441);mix-blend-mode:darken}</style><defs><pattern id="streaks-bright-d2-1115259441" patternUnits="userSpaceOnUse" width="100" height="100"><path d="M58.1193 0H58.1703L55.4939 2.67644L58.1193 0ZM45.7725 0H45.811L41.2851 4.61498L42.7191 3.29325L37.0824 8.92997L35.0554 10.9569L32.0719 13.9404L29.6229 16.5017L27.1738 19.0631L25.8089 20.2034L23.2195 22.6244L18.181 27.6068L23.8178 21.97L27.0615 18.9508L33.8666 11.9773L33.1562 12.5194L37.0262 8.87383L40.784 5.11602L38.0299 7.64561L45.7725 0ZM23.1079 0H23.108L21.5814 1.66688L20.3126 2.79534L23.1079 0ZM7.53869 0H7.54254L7.50005 0.035944L7.53869 0ZM2.49995 0H2.52362L0.900245 1.59971L2.49995 0ZM0 3.64398V3.60744L0.278386 3.36559L0 3.64398ZM0 18.6564V18.5398L0.67985 17.8416L3.4459 15.0755L1.15701 17.1333L2.78713 15.6022L6.01437 12.507L8.5168 9.87253L5.15803 13.2313L11.0357 7.25453L10.4926 7.89678L13.6868 4.7686L8.54982 9.90555L7.05177 11.5687L4.68087 13.9396L0.729379 17.8911L3.01827 15.8333L0 18.6564ZM0 69.2431V69.178L1.64651 67.4763L1.46347 67.7796L5.84063 63.4025L4.42167 64.9016L0 69.4007V69.3408L0.247596 68.9955L0 69.2431ZM2.51594 100H2.49238L5.19989 97.2925L7.70071 95.0162L12.8713 89.6772L12.3094 90.0707L15.288 87.3167L18.1542 84.4504L16.0269 86.3532L22.8752 79.6172L18.5364 84.0683L19.6435 83.0734L15.3441 87.3728L13.798 88.9189L11.5224 91.1945L9.66768 93.1615L7.81297 95.1285L6.74529 95.9716L4.75024 97.7983L2.51594 100ZM7.54255 100H7.5387L9.81396 97.884L8.46606 99.2189L7.54255 100ZM45.8189 100H45.7807L46.9912 98.8047L45.8189 100ZM58.1784 100H58.1272L62.2952 95.7511L66.1408 91.9055L63.0037 94.8115L65.2507 92.6635L69.7117 88.3346L73.2165 84.6977L68.5469 89.3673L76.7379 81.0773L75.9634 81.9509L80.3913 77.5889L73.2496 84.7307L71.1346 87.0107L67.8384 90.3069L62.3447 95.8006L65.4818 92.8947L61.2625 96.9159L58.1784 100ZM75.4277 100H75.229L82.1834 92.9039L81.3403 93.5787L86.0063 89.1371L90.5601 84.5833L87.2464 87.6725L98.0937 76.9375L91.1673 83.9761L92.8932 82.3625L86.0625 89.1933L83.6062 91.6496L79.9907 95.265L77.011 98.357L75.4277 100ZM100 18.5398V18.6563L99.9556 18.6979L95.8065 22.847L100 18.5398ZM100 3.60743V3.64398L99.6791 3.9649L99.2094 4.29428L100 3.60743ZM75.4201 0L74.0312 1.4412L72.401 2.84687L69.281 5.79854L63.1812 11.8422L70.0119 5.01151L73.919 1.32893L75.2214 0H75.4201ZM100 69.1858V69.2509L98.059 71.1919L100 69.1858ZM100 69.3486V69.4085L99.8414 69.5698L100 69.3486ZM41.9398 28.8254L53.6223 16.993L52.5215 18.2437L54.7428 16.0575L54.6875 16.0759L54.8008 16.0004L58.842 12.0231L54.9925 15.8726L55.1085 15.7953L54.898 16.0058L54.84 16.0251L48.6523 22.2128L45.6419 25.473L40.9389 30.1759L33.1007 38.0142L37.5866 33.878L31.558 39.6068L23.3278 47.837L33.0257 37.9393L38.5125 32.4525L34.0266 36.5887L37.2369 33.5283L43.6074 27.3576L48.6023 22.1628L41.9398 28.8254ZM41.0977 17.0531L39.718 18.2925L40.312 17.8388L41.0977 17.0531ZM36.875 20.3106L48.1601 7.88137L42.3438 13.7478L36.875 20.3106ZM35.7125 25.8109L34.3328 27.0503L34.9268 26.5966L35.7125 25.8109ZM17.7022 39.7534L19.0819 38.514L18.8092 38.7867L36.7575 21.8045L23.1569 35.3051L13.5771 43.7372L18.1448 39.4154L17.7022 39.7534ZM3.48102 28.9281L1.53562 30.8735L1.22228 31.0465L0.0765686 32.3326L1.60579 30.9437L2.57849 29.971L3.48102 28.9281ZM0.953463 26.2027L19.5702 7.58594L9.31575 18.6078L0.953463 26.2027ZM23.7175 12.11L17.9339 18.0875L21.4622 14.5592L20.8074 15.4725L28.1915 7.95918L30.4791 5.54232L23.4224 12.599L23.7175 12.11ZM43.4641 43.1538L40.7872 46.1552L42.4907 44.4517L42.3285 45.0465L45.8166 41.3421L46.8441 40.0983L43.4371 43.5053L43.4641 43.1538ZM1.32715 48.3271L8.0918 41.5625L4.3657 45.5674L1.32715 48.3271ZM11.1479 31.2556L11.5689 30.975L11.3584 31.1855L11.1479 31.2556ZM11.9898 27.4667L12.2003 27.2562L11.7793 27.5369L11.9898 27.4667ZM11.3585 34.5531L11.148 34.7636L10.9375 34.8338L11.3585 34.5531ZM72.929 28.5457L82.2965 19.0792L81.4043 20.0705L86.4597 15.0811L78.2983 23.2425L75.8697 25.8362L72.1029 29.603L65.8249 35.881L69.3934 32.5437L64.5858 37.1531L57.994 43.745L65.7754 35.8314L70.17 31.4369L66.6015 34.7742L69.1623 32.3125L74.2507 27.3562L78.2653 23.2095L72.929 28.5457ZM82.6674 1.83549L84.3245 0.31872L83.3724 1.27088L82.6674 1.83549ZM64.5872 16.1312L62.9301 17.648L63.6351 17.0834L64.5872 16.1312ZM70.868 9.85044L80.0048 1.1214L74.6221 6.47142L70.868 9.85044ZM90.2409 41.9448L70.7578 61.4279L79.5093 53.4795L90.2409 41.9448ZM91.8088 42.5434L95.3963 38.8357L95.2132 39.139L99.5904 34.7618L98.1714 36.261L93.5912 40.9214L93.9973 40.3549L91.8088 42.5434ZM94.331 12.8233L89.9853 17.1691L89.2853 17.5555L86.7259 20.4284L90.142 17.3258L92.3149 15.1529L94.331 12.8233ZM44.7972 62.3259L76.9824 30.1406L59.2542 49.1955L44.7972 62.3259ZM77.1482 40.321L70.1709 47.5323L70 47.6463L70.0895 47.6164L68.1916 49.5779L70.185 47.5846L70.2105 47.5761L70.421 47.3656L70.37 47.3996L73.6557 44.1139L72.6416 45.5283L84.0768 33.893L87.6194 30.1502L76.6913 41.0783L77.1482 40.321ZM50.5355 34.3137L72.6617 12.1875L60.4955 25.3084L50.5355 34.3137ZM70.2104 44.0681L70.6314 43.7875L70.4209 43.998L70.2104 44.0681ZM71.263 40.0687L70.842 40.3494L71.0525 40.2792L71.263 40.0687ZM55.1084 12.4355L55.3189 12.225L54.8979 12.5056L55.1084 12.4355ZM48.8718 15.5785L60.2075 4.70496L49.4056 15.4006L48.8718 15.5785ZM23.7636 57.4491L29.9099 51.5854L26.1656 55.6123L27.2361 54.8244L23.435 58.6255L22.0681 59.9924L20.0562 62.0042L18.5082 63.8349L16.9601 65.6656L15.8328 66.2277L13.9315 67.7051L10.4821 71.0132L14.2832 67.2121L16.6775 65.383L21.1113 60.5253L20.477 60.7357L23.2937 58.4842L25.8277 55.9502L23.7636 57.4491ZM48.3825 74.1824L44.8832 77.8523L46.9145 75.8211L45.4748 77.4881L43.4493 79.2862L42.4082 80.1568L43.9215 79.0414L42.2487 80.7143L39.3752 83.8151L41.8844 81.3059L43.8473 79.6842L42.334 80.7995L44.7237 78.4098L46.1576 76.976L46.9713 75.8779L50.078 72.7713L48.1093 74.6262L48.3825 74.1824ZM29.2877 62.9906L29.0772 63.2011L28.8667 63.2713L29.2877 62.9906ZM29.7088 59.4823L29.9193 59.2719L29.4983 59.5525L29.7088 59.4823ZM29.0772 66.5687L28.8667 66.7792L28.6562 66.8494L29.0772 66.5687ZM22.9729 68.748L23.1834 68.5375L22.7624 68.8181L22.9729 68.748ZM3.8147e-05 91.7593L13.2499 79.1355L6.5001 86.2595L3.8147e-05 91.7593ZM16.0685 87.9974L17.1375 87.0687L16.5382 87.668L16.0685 87.9974ZM21.7869 79.3344L20.7179 80.263L21.1876 79.9337L21.7869 79.3344ZM12.3607 95.0755L13.4298 94.1469L12.8304 94.7462L12.3607 95.0755ZM42.7176 59.3801L43.2789 58.8187L43.0684 59.1696L42.7877 59.4502L42.2966 59.801L42.5772 59.3801H42.7176ZM26.3124 49.3152L24.3599 51.2676L23.996 51.3918L22.8956 52.732L24.4798 51.3875L25.456 50.4113L26.3124 49.3152ZM39.0689 63.3097L38.5777 63.6606L39.56 62.6782L39.0689 63.3097ZM20.3574 55.8032L19.3751 56.7856L19.8662 56.4347L20.3574 55.8032ZM39.9297 64.195L41.5504 62.3779L41.534 62.5907L43.5967 60.528L42.9746 61.2811L40.8628 63.5238L40.961 63.1637L39.9297 64.195ZM22.3921 55.457L21.3998 56.5696L22.0313 55.9381L21.9711 56.1587L23.2642 54.7854L23.6451 54.3243L22.3821 55.5873L22.3921 55.457ZM40.6473 92.4498L45.0485 88.0485L43.0066 90.4079L40.806 92.6085L37.3463 95.7507L39.9384 92.8412L40.6473 92.4498ZM18.5042 48.7973L11.5457 55.7558L10.4249 56.3746L6.32684 60.9746L11.7967 56.0067L15.2759 52.5275L18.5042 48.7973ZM32.7113 78.139L31.1131 79.7372L30.8432 79.8668L29.9145 80.9358L31.1833 79.8074L31.9823 79.0083L32.7113 78.139ZM21.7577 93.9525L31.2855 84.0344L30.8324 84.8777L42.4999 73.2102L38.7408 77.2295L26.5552 89.6753L27.5914 88.1187L21.7577 93.9525ZM98.5132 90.0591L89.9224 97.9224L93.5769 94.9953L98.5132 90.0591ZM97.8456 80.2105L99.5027 78.6937L98.5506 79.6459L97.8456 80.2105ZM88.5656 56.4599L78.9205 65.7009L82.1262 63.3036L78.1413 67.2885L73.7522 70.8692L74.7195 70.5082L67.717 78.117L63.992 81.0336L58.0146 87.011L63.4289 81.7988L66.3887 79.4454L68.1212 78.5213L70.5757 75.6625L73.0302 72.8038L76.194 69.64L78.3434 67.4906L84.3208 61.5132L82.6575 62.7723L88.5656 56.4599ZM85.1893 67.0375L83.7304 68.356L84.3561 67.8707L85.1893 67.0375ZM90.7969 58.2022L99.2725 50.5418L94.4317 55.3826L90.7969 58.2022ZM79.377 76.2172L77.9182 77.5357L78.5438 77.0504L79.377 76.2172ZM59.4922 91.7253L56.4011 94.1231L60.0049 90.8659L63.6087 87.6087L59.4922 91.7253ZM63.8833 75.4153L46 92.3896L49.6884 89.1193L53.3767 85.8491L63.8833 75.4153ZM71.6063 55.0765L69.6609 57.0219L69.3475 57.1949L68.2018 58.481L69.731 57.0921L70.7037 56.1194L71.6063 55.0765ZM55.1405 71.6857L61.4131 65.4131L57.958 69.1267L55.1405 71.6857ZM65.8396 69.4497L61.7138 73.7138L64.2308 71.1968L63.7637 71.8484L69.0313 66.4886L70.6632 64.7645L65.6292 69.7985L65.8396 69.4497ZM53.0034 65.4955L58.2258 59.8914L58.0558 60.4431L64.5517 53.9472L62.5136 56.2398L55.7841 63.2238L56.2513 62.2475L53.0034 65.4955ZM97.0997 71.2032L79.6514 88.6515L86.7697 80.814L97.0997 71.2032ZM35.1848 56.2513L31.93 59.9006L34.0012 57.8294L33.804 58.5527L38.0451 54.0485L39.2945 52.5361L35.1519 56.6787L35.1848 56.2513ZM66.8712 26.2471L78.1907 14.3099L77.7244 15.394L91.6784 1.4399L87.233 6.29715L72.7096 21.2323L73.8482 19.2701L66.8712 26.2471ZM28.0473 68.2068L20.4355 76.375L25.1695 71.641L24.4884 73.0639L34.297 62.8844L37.2675 59.5429L27.7995 69.0109L28.0473 68.2068ZM8.94067 39.5658L14.1631 33.9617L13.993 34.5134L20.4889 28.0175L18.4509 30.3101L11.7213 37.2941L12.1886 36.3178L8.94067 39.5658ZM99.7403 26L88 37.7404L93.2735 32.9508L99.7403 26ZM1.93388 8.08743L4.77765 5.04974L4.67856 5.34275L8.20743 1.81388L7.09578 3.05481L3.4355 6.84437L3.69832 6.32299L1.93388 8.08743ZM54.4485 44.211L48.5985 50.061L47.6563 50.5813L44.211 54.4485L48.8095 50.272L51.7345 47.347L54.4485 44.211Z" fill="rgba(0, 0, 0, 0.1)" fill-rule="evenodd" clip-rule="evenodd"></path></pattern></defs><g class="TA== invisible" style="opacity:0"><g class="shape"><path d="M-1.600310 -0.578379 L101.045551 1.811030 L100.253697 98.234072 L0.925556 101.532483" transform="translate(0 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><path d="M0.857263 0.963884 C19.680695 0.757858, 39.440775 -2.135477, 99.206405 0.392335 M-0.648665 0.264598 C22.574641 -0.049732, 44.356770 -0.619404, 99.419625 0.752815 M101.536704 -1.749433 C100.175461 22.980488, 100.866997 41.859670, 101.390547 99.130645 M100.297677 -0.799274 C100.871619 25.979457, 99.895151 53.706463, 100.406876 100.352243 M101.052801 99.786559 C79.463180 101.785489, 55.181911 101.241964, 1.836456 99.596476 M99.056573 99.856267 C62.320868 100.492737, 25.613406 100.221272, 0.938949 100.041844 M-0.720604 99.718532 C-0.190702 69.790687, -1.923135 42.818132, 0.591800 -1.206080 M0.217956 100.998223 C-2.006200 62.969434, -1.500146 26.346256, 0.440740 0.988030" transform="translate(0 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><rect width="100" height="100" transform="translate(0 0)" class=" sketch-overlay-B6"></rect></g></g><g class="aGVsbG8="><g class="shape"><path d="M-1.600310 -0.578379 L93.045551 1.811030 L92.253697 64.234072 L0.925556 67.532483" transform="translate(200 17)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><path d="M0.857263 0.963884 C18.080659 0.790283, 36.240703 -2.103052, 91.206405 0.392335 M-0.648665 0.264598 C20.803826 0.019342, 40.815140 -0.550330, 91.419625 0.752815 M93.536704 -1.749433 C92.489431 15.585410, 93.180967 27.069513, 93.390547 65.130645 M92.297677 -0.799274 C92.657560 16.854002, 91.681091 35.455552, 92.406876 66.352243 M93.052801 65.786559 C73.188560 67.627208, 50.632670 67.083683, 1.836456 65.596476 M91.056573 65.856267 C57.328168 66.474423, 23.628007 66.202959, 0.938949 66.041844 M-0.720604 65.718532 C0.302797 45.542204, -1.429636 28.321166, 0.591800 -1.206080 M0.217956 66.998223 C-1.587850 41.337487, -1.081795 17.082362, 0.440740 0.988030" transform="translate(200 17)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><rect width="92" height="66" transform="translate(200 17)" class=" sketch-overlay-B6"></rect></g><text x="246" y="55.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">Hello!</text></g><g class="Ug== invisible" style="opacity:0"><g class="shape"><path d="M-1.600310 -0.578379 L101.045551 1.811030 L100.253697 98.234072 L0.925556 101.532483" transform="translate(392 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><path d="M0.857263 0.963884 C19.680695 0.757858, 39.440775 -2.135477, 99.206405 0.392335 M-0.648665 0.264598 C22.574641 -0.049732, 44.356770 -0.619404, 99.419625 0.752815 M101.536704 -1.749433 C100.175461 22.980488, 100.866997 41.859670, 101.390547 99.130645 M100.297677 -0.799274 C100.871619 25.979457, 99.895151 53.706463, 100.406876 100.352243 M101.052801 99.786559 C79.463180 101.785489, 55.181911 101.241964, 1.836456 99.596476 M99.056573 99.856267 C62.320868 100.492737, 25.613406 100.221272, 0.938949 100.041844 M-0.720604 99.718532 C-0.190702 69.790687, -1.923135 42.818132, 0.591800 -1.206080 M0.217956 100.998223 C-2.006200 62.969434, -1.500146 26.346256, 0.440740 0.988030" transform="translate(392 0)" class="shape stroke-B1 fill-B6" style="stroke-width:2;"></path><rect width="100" height="100" transform="translate(392 0)" class=" sketch-overlay-B6"></rect></g></g><g class="KEwgLS0gaGVsbG8pWzBd"><path d="M102 50 C140.202656 50.428631, 160.481942 49.840123, 197.000044 49.170064 M102.581585 49.719938 C140.225592 49.095546, 159.737471 50.496473, 197.005155 49.543683" fill="none" class="connection stroke-B1" style="stroke-width:2;" mask="url(#d2-1115259441)"></path></g><g class="KGhlbGxvIC0mZ3Q7IFIpWzBd"><marker id="mk-d2-1115259441-3488378134" markerWidth="10" markerHeight="12" refX="7" refY="6" viewBox="0 0 10 12" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0,0 10,6 0,12" fill="#0D32B2" class="connection fill-B1" stroke-width="2"></polygon> </marker><path d="M294 50 C332.202656 50.428631, 352.481942 49.840123, 387.000044 49.170064 M294.581585 49.719938 C332.225592 49.095546, 351.737471 50.496473, 387.005155 49.543683" fill="none" class="connection stroke-B1" style="stroke-width:2;" mask="url(#d2-1115259441)"></path><path d="M-8.527627 -3.097061 L1.749550 0.558791 L-8.562935 4.521533" stroke="none" class="connection fill-B1" style="stroke-width:0;" transform="translate(388.000000 50.000000) rotate(0)"></path> <path d="M-10.153731 -4.038897 C-7.293657 -2.964754, -5.552453 -3.126871, 0.222305 -0.654474 M-10.160117 -4.253535 C-7.616436 -2.677663, -5.569656 -2.320404, -0.086565 0.272291 M0.578048 -0.807164 C-2.240460 1.133634, -3.845699 1.135504, -9.579367 4.140709 M-0.217907 -0.322328 C-3.660571 0.941126, -7.003142 2.167050, -10.100296 3.840861 M-9.957758 4.629247 C-9.937438 2.794817, -10.508655 0.509238, -9.330834 -3.522818 M-10.354741 4.285014 C-9.712366 0.996453, -9.805329 -1.235319, -9.648840 -4.366524" fill="none" class="connection stroke-B1" style="stroke-width:2;" transform="translate(388.000000 50.000000) rotate(0)"></path></g><mask id="d2-1115259441" maskUnits="userSpaceOnUse" x="-1" y="-1" width="494" height="102"><rect x="-1" y="-1" width="494" height="102" fill="white"></rect></mask></svg></svg>
+</figure>
+</div></div><h2 id="gnuplot">gnuplot </h2>
+<h3 id="using-gnuplot-directly">Using gnuplot directly </h3>
+<p>Original size (Left aligned)</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=gnuplot output=html}</span>
+<span class="token code-block language-tcl"><span class="token keyword keyword-set">set</span> <span class="token variable">term</span> svg size 640, 480 fixed font <span class="token string">"Times"</span> fontscale 2
+<span class="token keyword keyword-unset">unset</span> key
+<span class="token keyword keyword-set">set</span> <span class="token variable">tic</span> out nomirror
+plot sin<span class="token punctuation">(</span>x<span class="token punctuation">)</span></span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-10" data-cmd="gnuplot"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><!--?xml version="1.0" encoding="utf-8"  standalone="no"?-->
+<svg width="600" height="480" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 6 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="600" height="480" fill="none"></rect>
+<defs>
+
+	<circle id="gpDot" r="0.5" stroke-width="0.5" stroke="currentColor"></circle>
+	<path id="gpPt0" stroke-width="0.222" stroke="currentColor" d="M-1,0 h2 M0,-1 v2"></path>
+	<path id="gpPt1" stroke-width="0.222" stroke="currentColor" d="M-1,-1 L1,1 M1,-1 L-1,1"></path>
+	<path id="gpPt2" stroke-width="0.222" stroke="currentColor" d="M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1"></path>
+	<rect id="gpPt3" stroke-width="0.222" stroke="currentColor" x="-1" y="-1" width="2" height="2"></rect>
+	<rect id="gpPt4" stroke-width="0.222" stroke="currentColor" fill="currentColor" x="-1" y="-1" width="2" height="2"></rect>
+	<circle id="gpPt5" stroke-width="0.222" stroke="currentColor" cx="0" cy="0" r="1"></circle>
+	<use xlink:href="#gpPt5" id="gpPt6" fill="currentColor" stroke="none"></use>
+	<path id="gpPt7" stroke-width="0.222" stroke="currentColor" d="M0,-1.33 L-1.33,0.67 L1.33,0.67 z"></path>
+	<use xlink:href="#gpPt7" id="gpPt8" fill="currentColor" stroke="none"></use>
+	<use xlink:href="#gpPt7" id="gpPt9" stroke="currentColor" transform="rotate(180)"></use>
+	<use xlink:href="#gpPt9" id="gpPt10" fill="currentColor" stroke="none"></use>
+	<use xlink:href="#gpPt3" id="gpPt11" stroke="currentColor" transform="rotate(45)"></use>
+	<use xlink:href="#gpPt11" id="gpPt12" fill="currentColor" stroke="none"></use>
+	<path id="gpPt13" stroke-width="0.222" stroke="currentColor" d="M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z"></path>
+	<use xlink:href="#gpPt13" id="gpPt14" fill="currentColor" stroke="none"></use>
+	<filter id="textbox" filterUnits="objectBoundingBox" x="0" y="0" height="1" width="1">
+	  <feFlood flood-color="white" flood-opacity="1" result="bgnd"></feFlood>
+	  <feComposite in="SourceGraphic" in2="bgnd" operator="atop"></feComposite>
+	</filter>
+	<filter id="greybox" filterUnits="objectBoundingBox" x="0" y="0" height="1" width="1">
+	  <feFlood flood-color="lightgrey" flood-opacity="1" result="grey"></feFlood>
+	  <feComposite in="SourceGraphic" in2="grey" operator="atop"></feComposite>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,435.00 L54.53,435.00  "></path>	<g transform="translate(46.14,438.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,393.30 L54.53,393.30  "></path>	<g transform="translate(46.14,397.20)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,351.60 L54.53,351.60  "></path>	<g transform="translate(46.14,355.50)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,309.90 L54.53,309.90  "></path>	<g transform="translate(46.14,313.80)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,268.20 L54.53,268.20  "></path>	<g transform="translate(46.14,272.10)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,226.50 L54.53,226.50  "></path>	<g transform="translate(46.14,230.40)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,184.81 L54.53,184.81  "></path>	<g transform="translate(46.14,188.71)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,143.11 L54.53,143.11  "></path>	<g transform="translate(46.14,147.01)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,101.41 L54.53,101.41  "></path>	<g transform="translate(46.14,105.31)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,59.71 L54.53,59.71  "></path>	<g transform="translate(46.14,63.61)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,18.01 L54.53,18.01  "></path>	<g transform="translate(46.14,21.91)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,435.00 L63.53,444.00  "></path>	<g transform="translate(63.53,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times">-10</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M191.35,435.00 L191.35,444.00  "></path>	<g transform="translate(191.35,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times">-5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M319.18,435.00 L319.18,444.00  "></path>	<g transform="translate(319.18,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times"> 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M447.00,435.00 L447.00,444.00  "></path>	<g transform="translate(447.00,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times"> 5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M574.82,435.00 L574.82,444.00  "></path>	<g transform="translate(574.82,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times"> 10</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,18.01 L63.53,435.00 L574.82,435.00 L574.82,18.01 L63.53,18.01 Z  "></path></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1"><title>sin(x)</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="rgb(148,   0, 211)" d="M63.53,113.08 L68.69,150.49 L73.86,190.99 L79.02,232.93 L84.19,274.62 L89.35,314.34 L94.52,350.50 L99.68,381.61
+		L104.85,406.41 L110.01,423.90 L115.18,433.35 L120.34,434.39 L125.50,426.98 L130.67,411.42 L135.83,388.33 L141.00,358.66
+		L146.16,323.61 L151.33,284.62 L156.49,243.26 L161.66,201.22 L166.82,160.21 L171.99,121.89 L177.15,87.83 L182.31,59.41
+		L187.48,37.79 L192.64,23.84 L197.81,18.14 L202.97,20.91 L208.14,32.04 L213.30,51.08 L218.47,77.26 L223.63,109.51
+		L228.80,146.51 L233.96,186.77 L239.12,228.65 L244.29,270.44 L249.45,310.44 L254.62,347.03 L259.78,378.71 L264.95,404.21
+		L270.11,422.47 L275.28,432.77 L280.44,434.68 L285.61,428.12 L290.77,413.36 L295.93,391.00 L301.10,361.95 L306.26,327.39
+		L311.43,288.72 L316.59,247.53 L321.76,205.48 L326.92,164.29 L332.09,125.62 L337.25,91.06 L342.42,62.01 L347.58,39.65
+		L352.74,24.89 L357.91,18.33 L363.07,20.24 L368.24,30.54 L373.40,48.80 L378.57,74.30 L383.73,105.98 L388.90,142.57
+		L394.06,182.57 L399.23,224.36 L404.39,266.24 L409.55,306.50 L414.72,343.50 L419.88,375.75 L425.05,401.93 L430.21,420.97
+		L435.38,432.10 L440.54,434.87 L445.71,429.17 L450.87,415.22 L456.04,393.60 L461.20,365.18 L466.36,331.12 L471.53,292.80
+		L476.69,251.79 L481.86,209.75 L487.02,168.39 L492.19,129.40 L497.35,94.35 L502.52,64.68 L507.68,41.59 L512.85,26.03
+		L518.01,18.62 L523.17,19.66 L528.34,29.11 L533.50,46.60 L538.67,71.40 L543.83,102.51 L549.00,138.67 L554.16,178.39
+		L559.33,220.08 L564.49,262.02 L569.66,302.52 L574.82,339.93  "></path></g>
+	</g>
+<g fill="none" color="white" stroke="rgb(148,   0, 211)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,18.01 L63.53,435.00 L574.82,435.00 L574.82,18.01 L63.53,18.01 Z  "></path></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+
+</div></div><p>Dynamic size (Full width)</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=gnuplot output=html}</span>
+<span class="token code-block language-tcl"><span class="token keyword keyword-set">set</span> <span class="token variable">term</span> svg size 600, 480 dynamic font <span class="token string">"Times"</span> fontscale 2
+<span class="token keyword keyword-unset">unset</span> key
+<span class="token keyword keyword-set">set</span> <span class="token variable">tic</span> out nomirror
+plot sin<span class="token punctuation">(</span>x<span class="token punctuation">)</span></span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-11" data-cmd="gnuplot"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><!--?xml version="1.0" encoding="utf-8"  standalone="no"?-->
+<svg viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 6 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="600" height="480" fill="none"></rect>
+<defs>
+
+	<circle id="gpDot" r="0.5" stroke-width="0.5" stroke="currentColor"></circle>
+	<path id="gpPt0" stroke-width="0.222" stroke="currentColor" d="M-1,0 h2 M0,-1 v2"></path>
+	<path id="gpPt1" stroke-width="0.222" stroke="currentColor" d="M-1,-1 L1,1 M1,-1 L-1,1"></path>
+	<path id="gpPt2" stroke-width="0.222" stroke="currentColor" d="M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1"></path>
+	<rect id="gpPt3" stroke-width="0.222" stroke="currentColor" x="-1" y="-1" width="2" height="2"></rect>
+	<rect id="gpPt4" stroke-width="0.222" stroke="currentColor" fill="currentColor" x="-1" y="-1" width="2" height="2"></rect>
+	<circle id="gpPt5" stroke-width="0.222" stroke="currentColor" cx="0" cy="0" r="1"></circle>
+	<use xlink:href="#gpPt5" id="gpPt6" fill="currentColor" stroke="none"></use>
+	<path id="gpPt7" stroke-width="0.222" stroke="currentColor" d="M0,-1.33 L-1.33,0.67 L1.33,0.67 z"></path>
+	<use xlink:href="#gpPt7" id="gpPt8" fill="currentColor" stroke="none"></use>
+	<use xlink:href="#gpPt7" id="gpPt9" stroke="currentColor" transform="rotate(180)"></use>
+	<use xlink:href="#gpPt9" id="gpPt10" fill="currentColor" stroke="none"></use>
+	<use xlink:href="#gpPt3" id="gpPt11" stroke="currentColor" transform="rotate(45)"></use>
+	<use xlink:href="#gpPt11" id="gpPt12" fill="currentColor" stroke="none"></use>
+	<path id="gpPt13" stroke-width="0.222" stroke="currentColor" d="M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z"></path>
+	<use xlink:href="#gpPt13" id="gpPt14" fill="currentColor" stroke="none"></use>
+	<filter id="textbox" filterUnits="objectBoundingBox" x="0" y="0" height="1" width="1">
+	  <feFlood flood-color="white" flood-opacity="1" result="bgnd"></feFlood>
+	  <feComposite in="SourceGraphic" in2="bgnd" operator="atop"></feComposite>
+	</filter>
+	<filter id="greybox" filterUnits="objectBoundingBox" x="0" y="0" height="1" width="1">
+	  <feFlood flood-color="lightgrey" flood-opacity="1" result="grey"></feFlood>
+	  <feComposite in="SourceGraphic" in2="grey" operator="atop"></feComposite>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,435.00 L54.53,435.00  "></path>	<g transform="translate(46.14,438.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,393.30 L54.53,393.30  "></path>	<g transform="translate(46.14,397.20)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,351.60 L54.53,351.60  "></path>	<g transform="translate(46.14,355.50)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,309.90 L54.53,309.90  "></path>	<g transform="translate(46.14,313.80)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,268.20 L54.53,268.20  "></path>	<g transform="translate(46.14,272.10)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,226.50 L54.53,226.50  "></path>	<g transform="translate(46.14,230.40)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,184.81 L54.53,184.81  "></path>	<g transform="translate(46.14,188.71)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,143.11 L54.53,143.11  "></path>	<g transform="translate(46.14,147.01)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,101.41 L54.53,101.41  "></path>	<g transform="translate(46.14,105.31)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,59.71 L54.53,59.71  "></path>	<g transform="translate(46.14,63.61)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,18.01 L54.53,18.01  "></path>	<g transform="translate(46.14,21.91)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,435.00 L63.53,444.00  "></path>	<g transform="translate(63.53,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times">-10</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M191.35,435.00 L191.35,444.00  "></path>	<g transform="translate(191.35,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times">-5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M319.18,435.00 L319.18,444.00  "></path>	<g transform="translate(319.18,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times"> 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M447.00,435.00 L447.00,444.00  "></path>	<g transform="translate(447.00,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times"> 5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M574.82,435.00 L574.82,444.00  "></path>	<g transform="translate(574.82,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times"> 10</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,18.01 L63.53,435.00 L574.82,435.00 L574.82,18.01 L63.53,18.01 Z  "></path></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1"><title>sin(x)</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="rgb(148,   0, 211)" d="M63.53,113.08 L68.69,150.49 L73.86,190.99 L79.02,232.93 L84.19,274.62 L89.35,314.34 L94.52,350.50 L99.68,381.61
+		L104.85,406.41 L110.01,423.90 L115.18,433.35 L120.34,434.39 L125.50,426.98 L130.67,411.42 L135.83,388.33 L141.00,358.66
+		L146.16,323.61 L151.33,284.62 L156.49,243.26 L161.66,201.22 L166.82,160.21 L171.99,121.89 L177.15,87.83 L182.31,59.41
+		L187.48,37.79 L192.64,23.84 L197.81,18.14 L202.97,20.91 L208.14,32.04 L213.30,51.08 L218.47,77.26 L223.63,109.51
+		L228.80,146.51 L233.96,186.77 L239.12,228.65 L244.29,270.44 L249.45,310.44 L254.62,347.03 L259.78,378.71 L264.95,404.21
+		L270.11,422.47 L275.28,432.77 L280.44,434.68 L285.61,428.12 L290.77,413.36 L295.93,391.00 L301.10,361.95 L306.26,327.39
+		L311.43,288.72 L316.59,247.53 L321.76,205.48 L326.92,164.29 L332.09,125.62 L337.25,91.06 L342.42,62.01 L347.58,39.65
+		L352.74,24.89 L357.91,18.33 L363.07,20.24 L368.24,30.54 L373.40,48.80 L378.57,74.30 L383.73,105.98 L388.90,142.57
+		L394.06,182.57 L399.23,224.36 L404.39,266.24 L409.55,306.50 L414.72,343.50 L419.88,375.75 L425.05,401.93 L430.21,420.97
+		L435.38,432.10 L440.54,434.87 L445.71,429.17 L450.87,415.22 L456.04,393.60 L461.20,365.18 L466.36,331.12 L471.53,292.80
+		L476.69,251.79 L481.86,209.75 L487.02,168.39 L492.19,129.40 L497.35,94.35 L502.52,64.68 L507.68,41.59 L512.85,26.03
+		L518.01,18.62 L523.17,19.66 L528.34,29.11 L533.50,46.60 L538.67,71.40 L543.83,102.51 L549.00,138.67 L554.16,178.39
+		L559.33,220.08 L564.49,262.02 L569.66,302.52 L574.82,339.93  "></path></g>
+	</g>
+<g fill="none" color="white" stroke="rgb(148,   0, 211)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,18.01 L63.53,435.00 L574.82,435.00 L574.82,18.01 L63.53,18.01 Z  "></path></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+
+</div></div><h3 id="using-gnuplot-through-pikfit">Using gnuplot through pikfit </h3>
+<p>Dynamic size (Specified width, Specified alignment)</p>
+<pre data-role="codeBlock" data-info="markdown" class="language-markdown markdown"><code><span class="token code"><span class="token punctuation">```</span><span class="token code-language">tcl {cmd=env args=[pikfit --gnuplot --term-opts='font "Times" fontscale 2' -W 75% -A C] output=html}</span>
+<span class="token code-block language-tcl"><span class="token keyword keyword-unset">unset</span> key
+<span class="token keyword keyword-set">set</span> <span class="token variable">tic</span> out nomirror
+plot sin<span class="token punctuation">(</span>x<span class="token punctuation">)</span></span>
+<span class="token punctuation">```</span></span>
+</code></pre><div class="code-chunk" data-id="code-chunk-id-12" data-cmd="env"><div class="input-div"><div class="code-chunk-btn-group"><div class="run-btn btn btn-xs btn-primary"><span>▶︎</span></div><div class="run-all-btn btn btn-xs btn-primary">all</div></div><div class="status">running...</div></div><div class="output-div"><figure class="pikfit" style="break-inside:avoid;display:flex;flex-direction:column;margin:auto;">
+<!--?xml version="1.0" encoding="utf-8"  standalone="no"?-->
+<svg style="width:75%;margin:auto;" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 6 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="600" height="480" fill="none"></rect>
+<defs>
+
+	<circle id="gpDot" r="0.5" stroke-width="0.5" stroke="currentColor"></circle>
+	<path id="gpPt0" stroke-width="0.222" stroke="currentColor" d="M-1,0 h2 M0,-1 v2"></path>
+	<path id="gpPt1" stroke-width="0.222" stroke="currentColor" d="M-1,-1 L1,1 M1,-1 L-1,1"></path>
+	<path id="gpPt2" stroke-width="0.222" stroke="currentColor" d="M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1"></path>
+	<rect id="gpPt3" stroke-width="0.222" stroke="currentColor" x="-1" y="-1" width="2" height="2"></rect>
+	<rect id="gpPt4" stroke-width="0.222" stroke="currentColor" fill="currentColor" x="-1" y="-1" width="2" height="2"></rect>
+	<circle id="gpPt5" stroke-width="0.222" stroke="currentColor" cx="0" cy="0" r="1"></circle>
+	<use xlink:href="#gpPt5" id="gpPt6" fill="currentColor" stroke="none"></use>
+	<path id="gpPt7" stroke-width="0.222" stroke="currentColor" d="M0,-1.33 L-1.33,0.67 L1.33,0.67 z"></path>
+	<use xlink:href="#gpPt7" id="gpPt8" fill="currentColor" stroke="none"></use>
+	<use xlink:href="#gpPt7" id="gpPt9" stroke="currentColor" transform="rotate(180)"></use>
+	<use xlink:href="#gpPt9" id="gpPt10" fill="currentColor" stroke="none"></use>
+	<use xlink:href="#gpPt3" id="gpPt11" stroke="currentColor" transform="rotate(45)"></use>
+	<use xlink:href="#gpPt11" id="gpPt12" fill="currentColor" stroke="none"></use>
+	<path id="gpPt13" stroke-width="0.222" stroke="currentColor" d="M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z"></path>
+	<use xlink:href="#gpPt13" id="gpPt14" fill="currentColor" stroke="none"></use>
+	<filter id="textbox" filterUnits="objectBoundingBox" x="0" y="0" height="1" width="1">
+	  <feFlood flood-color="white" flood-opacity="1" result="bgnd"></feFlood>
+	  <feComposite in="SourceGraphic" in2="bgnd" operator="atop"></feComposite>
+	</filter>
+	<filter id="greybox" filterUnits="objectBoundingBox" x="0" y="0" height="1" width="1">
+	  <feFlood flood-color="lightgrey" flood-opacity="1" result="grey"></feFlood>
+	  <feComposite in="SourceGraphic" in2="grey" operator="atop"></feComposite>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,435.00 L54.53,435.00  "></path>	<g transform="translate(46.14,438.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,393.30 L54.53,393.30  "></path>	<g transform="translate(46.14,397.20)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,351.60 L54.53,351.60  "></path>	<g transform="translate(46.14,355.50)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,309.90 L54.53,309.90  "></path>	<g transform="translate(46.14,313.80)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,268.20 L54.53,268.20  "></path>	<g transform="translate(46.14,272.10)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times">-0.2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,226.50 L54.53,226.50  "></path>	<g transform="translate(46.14,230.40)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,184.81 L54.53,184.81  "></path>	<g transform="translate(46.14,188.71)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,143.11 L54.53,143.11  "></path>	<g transform="translate(46.14,147.01)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,101.41 L54.53,101.41  "></path>	<g transform="translate(46.14,105.31)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,59.71 L54.53,59.71  "></path>	<g transform="translate(46.14,63.61)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 0.8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,18.01 L54.53,18.01  "></path>	<g transform="translate(46.14,21.91)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="end">
+		<text><tspan font-family="Times"> 1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,435.00 L63.53,444.00  "></path>	<g transform="translate(63.53,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times">-10</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M191.35,435.00 L191.35,444.00  "></path>	<g transform="translate(191.35,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times">-5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M319.18,435.00 L319.18,444.00  "></path>	<g transform="translate(319.18,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times"> 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M447.00,435.00 L447.00,444.00  "></path>	<g transform="translate(447.00,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times"> 5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M574.82,435.00 L574.82,444.00  "></path>	<g transform="translate(574.82,465.90)" stroke="none" fill="black" font-family="Times" font-size="24.00" text-anchor="middle">
+		<text><tspan font-family="Times"> 10</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,18.01 L63.53,435.00 L574.82,435.00 L574.82,18.01 L63.53,18.01 Z  "></path></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1"><title>sin(x)</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="rgb(148,   0, 211)" d="M63.53,113.08 L68.69,150.49 L73.86,190.99 L79.02,232.93 L84.19,274.62 L89.35,314.34 L94.52,350.50 L99.68,381.61
+		L104.85,406.41 L110.01,423.90 L115.18,433.35 L120.34,434.39 L125.50,426.98 L130.67,411.42 L135.83,388.33 L141.00,358.66
+		L146.16,323.61 L151.33,284.62 L156.49,243.26 L161.66,201.22 L166.82,160.21 L171.99,121.89 L177.15,87.83 L182.31,59.41
+		L187.48,37.79 L192.64,23.84 L197.81,18.14 L202.97,20.91 L208.14,32.04 L213.30,51.08 L218.47,77.26 L223.63,109.51
+		L228.80,146.51 L233.96,186.77 L239.12,228.65 L244.29,270.44 L249.45,310.44 L254.62,347.03 L259.78,378.71 L264.95,404.21
+		L270.11,422.47 L275.28,432.77 L280.44,434.68 L285.61,428.12 L290.77,413.36 L295.93,391.00 L301.10,361.95 L306.26,327.39
+		L311.43,288.72 L316.59,247.53 L321.76,205.48 L326.92,164.29 L332.09,125.62 L337.25,91.06 L342.42,62.01 L347.58,39.65
+		L352.74,24.89 L357.91,18.33 L363.07,20.24 L368.24,30.54 L373.40,48.80 L378.57,74.30 L383.73,105.98 L388.90,142.57
+		L394.06,182.57 L399.23,224.36 L404.39,266.24 L409.55,306.50 L414.72,343.50 L419.88,375.75 L425.05,401.93 L430.21,420.97
+		L435.38,432.10 L440.54,434.87 L445.71,429.17 L450.87,415.22 L456.04,393.60 L461.20,365.18 L466.36,331.12 L471.53,292.80
+		L476.69,251.79 L481.86,209.75 L487.02,168.39 L492.19,129.40 L497.35,94.35 L502.52,64.68 L507.68,41.59 L512.85,26.03
+		L518.01,18.62 L523.17,19.66 L528.34,29.11 L533.50,46.60 L538.67,71.40 L543.83,102.51 L549.00,138.67 L554.16,178.39
+		L559.33,220.08 L564.49,262.02 L569.66,302.52 L574.82,339.93  "></path></g>
+	</g>
+<g fill="none" color="white" stroke="rgb(148,   0, 211)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke="black" d="M63.53,18.01 L63.53,435.00 L574.82,435.00 L574.82,18.01 L63.53,18.01 Z  "></path></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+
+</figure>
+</div></div><hr>
+
+      </div>
+      <div class="md-sidebar-toc"><div class="md-toc">
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#examples-without-and-with-pikfit" class="md-toc-link">Examples without and with pikfit</a>
+</summary>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#pikchr" class="md-toc-link">pikchr</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#using-pikchr-directly" class="md-toc-link">Using pikchr directly</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#using-pikchr-through-pikfit" class="md-toc-link">Using pikchr through pikfit</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#dpic" class="md-toc-link">dpic</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#using-dpic-directly" class="md-toc-link">Using dpic directly</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#using-dpic-through-pikfit" class="md-toc-link">Using dpic through pikfit</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#d2" class="md-toc-link">D2</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#using-d2-with-mpe-diagram" class="md-toc-link">Using d2 with MPE diagram</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#using-d2-directly" class="md-toc-link">Using d2 directly</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#using-d2-through-pikfit" class="md-toc-link">Using d2 through pikfit</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#gnuplot" class="md-toc-link">gnuplot</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#using-gnuplot-directly" class="md-toc-link">Using gnuplot directly</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#using-gnuplot-through-pikfit" class="md-toc-link">Using gnuplot through pikfit</a>
+</div>
+</details>
+</details>
+</div>
+</div>
+      <a id="sidebar-toc-btn">≡</a>
+    
+    
+    
+    
+    
+    
+<script>
+
+var sidebarTOCBtn = document.getElementById('sidebar-toc-btn')
+sidebarTOCBtn.addEventListener('click', function(event) {
+  event.stopPropagation()
+  if (document.body.hasAttribute('html-show-sidebar-toc')) {
+    document.body.removeAttribute('html-show-sidebar-toc')
+  } else {
+    document.body.setAttribute('html-show-sidebar-toc', true)
+  }
+})
+</script>
+      
+  
+    </body></html>
